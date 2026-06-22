@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Chapter 1. What Is Mathematical Finance? – Mathematical Finance</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/chapter-02-discounting-and-compounding.html" rel="next">
+<link href="../roadmap.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+// Local Plotly loader. This book is designed to work offline.
+// The candidates cover root pages, chapter pages, and deeper rendered paths.
+(function() {
+  window.mfEnsurePlotly = function() {
+    if (window.Plotly || window.__mfPlotlyLoading) return;
+    window.__mfPlotlyLoading = true;
+    var candidates = [
+      "assets/plotly.min.js",
+      "../assets/plotly.min.js",
+      "../../assets/plotly.min.js",
+      "../../../assets/plotly.min.js"
+    ];
+    var i = 0;
+    function tryNext() {
+      if (window.Plotly) {
+        window.__mfPlotlyLoaded = true;
+        return;
+      }
+      if (i >= candidates.length) {
+        window.__mfPlotlyFailed = true;
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = candidates[i++];
+      script.async = true;
+      script.onload = function() {
+        window.__mfPlotlyLoaded = true;
+      };
+      script.onerror = tryNext;
+      document.head.appendChild(script);
+    }
+    tryNext();
+  };
+  window.mfEnsurePlotly();
+})();
+
+// Robust startup helper for inline Plotly examples.
+// It waits for both the page DOM and Plotly before running a demo.
+window.mfPlotlyReady = function(callback) {
+  function runWhenPlotlyIsReady() {
+    if (window.mfEnsurePlotly) window.mfEnsurePlotly();
+    var tries = 0;
+    function check() {
+      if (typeof Plotly !== "undefined") {
+        callback();
+      } else if (tries < 80) {
+        tries += 1;
+        setTimeout(check, 100);
+      } else {
+        var demos = document.querySelectorAll(".plotly-demo");
+        demos.forEach(function(el) {
+          if (!el.innerHTML.trim()) {
+            el.innerHTML = '<div class="mf-output">Local Plotly did not load. Confirm assets/plotly.min.js was copied to the rendered site.</div>';
+          }
+        });
+      }
+    }
+    check();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runWhenPlotlyIsReady, {once: true});
+  } else {
+    runWhenPlotlyIsReady();
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter-01-what-is-mathematical-finance.html">Financial Markets in Discrete Time</a></li><li class="breadcrumb-item"><a href="../chapters/chapter-01-what-is-mathematical-finance.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 1. What Is Mathematical Finance?</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Mathematical Finance</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Mathematical Finance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roadmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Roadmap</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Financial Markets in Discrete Time</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-01-what-is-mathematical-finance.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 1. What Is Mathematical Finance?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-02-discounting-and-compounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 2. Time Value of Money and Discounting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-03-one-period-asset-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 3. One-Period Asset Pricing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-04-binomial-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 4. Multi-Period Binomial Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-05-discrete-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 5. Martingales in Discrete Time</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-06-fundamental-theorem-discrete.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 6. Fundamental Theorem of Asset Pricing in Discrete Time</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Probability Tools for Finance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-07-random-variables-and-returns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 7. Random Variables, Distributions, and Financial Returns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-08-conditional-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 8. Conditional Expectation and Information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-09-markov-chains-and-regimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 9. Markov Chains and Regime Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-10-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 10. Brownian Motion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-11-stochastic-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 11. Stochastic Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-12-ito-formula.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 12. Itô’s Formula</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Continuous-Time Asset Pricing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-13-stochastic-differential-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 13. Stochastic Differential Equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-14-geometric-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 14. Geometric Brownian Motion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-15-black-scholes-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 15. Black–Scholes Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-16-black-scholes-formula.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 16. Black–Scholes Formula</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-17-change-of-measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 17. Change of Measure and Girsanov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-18-continuous-time-martingale-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 18. Martingale Pricing in Continuous Time</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fixed Income and Interest Rate Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-19-bonds-yield-duration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 19. Bonds, Yield Curves, and Duration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-20-short-rate-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 20. Short-Rate Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-21-hjm-framework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 21. Heath–Jarrow–Morton Framework</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Derivatives Beyond Black–Scholes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-22-american-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 22. American Options</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-23-exotic-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 23. Exotic Options</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-24-stochastic-volatility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Chapter 24. Stochastic Volatility Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-25-jump-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Chapter 25. Jump Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Portfolio Theory and Risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-26-portfolio-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Chapter 26. Mean–Variance Portfolio Theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-27-capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Chapter 27. Capital Asset Pricing Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-28-risk-measures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Chapter 28. Value at Risk and Expected Shortfall</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-29-credit-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Chapter 29. Credit Risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/chapter-30-model-risk-ai-finance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Chapter 30. Model Risk, Calibration, and Financial AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../labs-summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Computer Labs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../interactive-htmls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Interactive HTML Modules</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../final-projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Final Projects</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Python Reference for Mathematical Finance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals"><span class="header-section-number">4.1</span> Learning Goals</a></li>
+  <li><a href="#why-mathematical-finance" id="toc-why-mathematical-finance" class="nav-link" data-scroll-target="#why-mathematical-finance"><span class="header-section-number">4.2</span> 1.1 Why Mathematical Finance?</a></li>
+  <li><a href="#prices-payoffs-and-returns" id="toc-prices-payoffs-and-returns" class="nav-link" data-scroll-target="#prices-payoffs-and-returns"><span class="header-section-number">4.3</span> 1.2 Prices, Payoffs, and Returns</a>
+  <ul class="collapse">
+  <li><a href="#simple-return" id="toc-simple-return" class="nav-link" data-scroll-target="#simple-return"><span class="header-section-number">4.3.1</span> Simple return</a></li>
+  <li><a href="#gross-return" id="toc-gross-return" class="nav-link" data-scroll-target="#gross-return"><span class="header-section-number">4.3.2</span> Gross return</a></li>
+  <li><a href="#log-return" id="toc-log-return" class="nav-link" data-scroll-target="#log-return"><span class="header-section-number">4.3.3</span> Log return</a></li>
+  </ul></li>
+  <li><a href="#riskless-asset-and-discounting" id="toc-riskless-asset-and-discounting" class="nav-link" data-scroll-target="#riskless-asset-and-discounting"><span class="header-section-number">4.4</span> 1.3 Riskless Asset and Discounting</a></li>
+  <li><a href="#states-of-the-world-and-payoff-vectors" id="toc-states-of-the-world-and-payoff-vectors" class="nav-link" data-scroll-target="#states-of-the-world-and-payoff-vectors"><span class="header-section-number">4.5</span> 1.4 States of the World and Payoff Vectors</a></li>
+  <li><a href="#portfolios-and-self-financing-trading" id="toc-portfolios-and-self-financing-trading" class="nav-link" data-scroll-target="#portfolios-and-self-financing-trading"><span class="header-section-number">4.6</span> 1.5 Portfolios and Self-Financing Trading</a></li>
+  <li><a href="#arbitrage" id="toc-arbitrage" class="nav-link" data-scroll-target="#arbitrage"><span class="header-section-number">4.7</span> 1.6 Arbitrage</a></li>
+  <li><a href="#a-first-one-period-model" id="toc-a-first-one-period-model" class="nav-link" data-scroll-target="#a-first-one-period-model"><span class="header-section-number">4.8</span> 1.7 A First One-Period Model</a>
+  <ul class="collapse">
+  <li><a href="#replication" id="toc-replication" class="nav-link" data-scroll-target="#replication"><span class="header-section-number">4.8.1</span> Replication</a></li>
+  </ul></li>
+  <li><a href="#risk-neutral-probability" id="toc-risk-neutral-probability" class="nav-link" data-scroll-target="#risk-neutral-probability"><span class="header-section-number">4.9</span> 1.8 Risk-Neutral Probability</a></li>
+  <li><a href="#physical-probability-versus-pricing-probability" id="toc-physical-probability-versus-pricing-probability" class="nav-link" data-scroll-target="#physical-probability-versus-pricing-probability"><span class="header-section-number">4.10</span> 1.9 Physical Probability Versus Pricing Probability</a></li>
+  <li><a href="#no-arbitrage-as-linear-algebra" id="toc-no-arbitrage-as-linear-algebra" class="nav-link" data-scroll-target="#no-arbitrage-as-linear-algebra"><span class="header-section-number">4.11</span> 1.10 No-Arbitrage as Linear Algebra</a></li>
+  <li><a href="#complete-and-incomplete-markets" id="toc-complete-and-incomplete-markets" class="nav-link" data-scroll-target="#complete-and-incomplete-markets"><span class="header-section-number">4.12</span> 1.11 Complete and Incomplete Markets</a></li>
+  <li><a href="#a-small-python-check" id="toc-a-small-python-check" class="nav-link" data-scroll-target="#a-small-python-check"><span class="header-section-number">4.13</span> 1.12 A Small Python Check</a></li>
+  <li><a href="#interactive-visualization-returns-and-log-returns" id="toc-interactive-visualization-returns-and-log-returns" class="nav-link" data-scroll-target="#interactive-visualization-returns-and-log-returns"><span class="header-section-number">4.14</span> 1.13 Interactive Visualization: Returns and Log Returns</a></li>
+  <li><a href="#what-makes-a-model-mathematical" id="toc-what-makes-a-model-mathematical" class="nav-link" data-scroll-target="#what-makes-a-model-mathematical"><span class="header-section-number">4.15</span> 1.14 What Makes a Model Mathematical?</a></li>
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes"><span class="header-section-number">4.16</span> 1.15 Common Mistakes</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.17</span> 1.16 Exercises</a>
+  <ul class="collapse">
+  <li><a href="#conceptual-exercises" id="toc-conceptual-exercises" class="nav-link" data-scroll-target="#conceptual-exercises"><span class="header-section-number">4.17.1</span> Conceptual exercises</a></li>
+  <li><a href="#computational-exercises" id="toc-computational-exercises" class="nav-link" data-scroll-target="#computational-exercises"><span class="header-section-number">4.17.2</span> Computational exercises</a></li>
+  <li><a href="#linear-algebra-exercises" id="toc-linear-algebra-exercises" class="nav-link" data-scroll-target="#linear-algebra-exercises"><span class="header-section-number">4.17.3</span> Linear algebra exercises</a></li>
+  <li><a href="#proof-based-exercises" id="toc-proof-based-exercises" class="nav-link" data-scroll-target="#proof-based-exercises"><span class="header-section-number">4.17.4</span> Proof-based exercises</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">4.18</span> 1.17 Chapter Summary</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/chapter-01-what-is-mathematical-finance.html">Financial Markets in Discrete Time</a></li><li class="breadcrumb-item"><a href="../chapters/chapter-01-what-is-mathematical-finance.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 1. What Is Mathematical Finance?</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 1. What Is Mathematical Finance?</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-goals" class="level2 chapter-objectives" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">4.1</span> Learning Goals</h2>
+<p>By the end of this chapter, students should be able to:</p>
+<ul>
+<li>describe mathematical finance as the study of prices, cash flows, portfolios, uncertainty, and information;</li>
+<li>distinguish prices, payoffs, simple returns, log returns, and portfolio values;</li>
+<li>explain why arbitrage is a mathematical inconsistency in a financial model;</li>
+<li>represent one-period asset payoffs as vectors and portfolios as linear combinations;</li>
+<li>connect no-arbitrage pricing with linear algebra, probability, and discounting;</li>
+<li>explain the difference between the real-world probability measure and the pricing probability measure;</li>
+<li>understand the role of models: useful approximations, not exact descriptions of markets.</li>
+</ul>
+</section>
+<div class="hero-box">
+<p>Mathematical finance begins with a simple question: <strong>what is a fair price today for a future uncertain cash flow?</strong></p>
+<p>The answer is not just a formula. It requires a model of uncertainty, a model of information, and a precise rule describing what trading strategies are allowed.</p>
+</div>
+<section id="why-mathematical-finance" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="why-mathematical-finance"><span class="header-section-number">4.2</span> 1.1 Why Mathematical Finance?</h2>
+<p>A financial asset has a price today and an uncertain value in the future. A derivative is a contract whose payoff depends on one or more underlying assets. A portfolio is a collection of positions in assets. Mathematical finance studies these objects using probability, linear algebra, optimization, stochastic processes, and numerical computation.</p>
+<p>The central mathematical problem is this:</p>
+<blockquote class="blockquote">
+<p>Given a future payoff, determine its present value under assumptions that exclude arbitrage.</p>
+</blockquote>
+<p>For example, a European call option with strike <span class="math inline">\(K\)</span> and maturity <span class="math inline">\(T\)</span> pays</p>
+<p><span class="math display">\[
+(S_T-K)^+ = \max(S_T-K,0)
+\]</span></p>
+<p>at time <span class="math inline">\(T\)</span>. Its value today depends on the possible future values of <span class="math inline">\(S_T\)</span>, the interest rate, the market information, and whether the payoff can be replicated by trading other assets.</p>
+<p>This book develops the mathematical ideas behind such questions. We begin in discrete time, where the main ideas are transparent. Later chapters move to Brownian motion, stochastic calculus, Black–Scholes theory, interest-rate models, risk measures, and portfolio optimization.</p>
+</section>
+<section id="prices-payoffs-and-returns" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="prices-payoffs-and-returns"><span class="header-section-number">4.3</span> 1.2 Prices, Payoffs, and Returns</h2>
+<p>Let <span class="math inline">\(S_t\)</span> denote the price of an asset at time <span class="math inline">\(t\)</span>. In a deterministic setting, <span class="math inline">\(S_t\)</span> is just a number. In a stochastic model, <span class="math inline">\(S_t\)</span> is a random variable because future prices are uncertain.</p>
+<section id="simple-return" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="simple-return"><span class="header-section-number">4.3.1</span> Simple return</h3>
+<p>The <strong>simple return</strong> from time <span class="math inline">\(t\)</span> to time <span class="math inline">\(t+1\)</span> is</p>
+<p><span class="math display">\[
+R_{t+1}=\frac{S_{t+1}-S_t}{S_t}.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+S_{t+1}=S_t(1+R_{t+1}).
+\]</span></p>
+<p>The simple return measures relative gain or loss. If <span class="math inline">\(S_t=100\)</span> and <span class="math inline">\(S_{t+1}=108\)</span>, then <span class="math inline">\(R_{t+1}=0.08\)</span>.</p>
+</section>
+<section id="gross-return" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="gross-return"><span class="header-section-number">4.3.2</span> Gross return</h3>
+<p>The <strong>gross return</strong> is</p>
+<p><span class="math display">\[
+G_{t+1}=1+R_{t+1}=\frac{S_{t+1}}{S_t}.
+\]</span></p>
+<p>Gross returns multiply naturally over time:</p>
+<p><span class="math display">\[
+\frac{S_T}{S_0}=G_1G_2\cdots G_T.
+\]</span></p>
+</section>
+<section id="log-return" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="log-return"><span class="header-section-number">4.3.3</span> Log return</h3>
+<p>The <strong>log return</strong> is</p>
+<p><span class="math display">\[
+r_{t+1}=\log \frac{S_{t+1}}{S_t}.
+\]</span></p>
+<p>Log returns add naturally over time:</p>
+<p><span class="math display">\[
+\log\frac{S_T}{S_0}=r_1+r_2+\cdots+r_T.
+\]</span></p>
+<p>This additive property is one reason log returns are common in probability models and statistical estimation.</p>
+<div class="definition">
+<p><strong>Definition 1.1 (Price process).</strong> A price process is a sequence of random variables</p>
+<p><span class="math display">\[
+S_0,S_1,\ldots,S_T,
+\]</span></p>
+<p>where <span class="math inline">\(S_t\)</span> represents the price of an asset at time <span class="math inline">\(t\)</span>. The value <span class="math inline">\(S_0\)</span> is usually known at time <span class="math inline">\(0\)</span>, while <span class="math inline">\(S_1,\ldots,S_T\)</span> may be random.</p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>Simple returns are natural for portfolio accounting. Log returns are natural for probability modeling. They are close when returns are small because</p>
+<p><span class="math display">\[
+\log(1+x)\approx x
+\]</span></p>
+<p>for small <span class="math inline">\(x\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="riskless-asset-and-discounting" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="riskless-asset-and-discounting"><span class="header-section-number">4.4</span> 1.3 Riskless Asset and Discounting</h2>
+<p>A riskless asset, often called a bank account or money-market account, grows at a known rate. In a one-period model with interest rate <span class="math inline">\(r\)</span>, one dollar invested at time <span class="math inline">\(0\)</span> becomes <span class="math inline">\(1+r\)</span> dollars at time <span class="math inline">\(1\)</span>.</p>
+<p>Let</p>
+<p><span class="math display">\[
+B_0=1, \qquad B_1=1+r.
+\]</span></p>
+<p>If a deterministic cash flow <span class="math inline">\(X\)</span> is received at time <span class="math inline">\(1\)</span>, its present value is</p>
+<p><span class="math display">\[
+\frac{X}{1+r}.
+\]</span></p>
+<p>More generally, if a riskless bank account satisfies</p>
+<p><span class="math display">\[
+B_t=(1+r)^t,
+\]</span></p>
+<p>then the discounted value of a price process <span class="math inline">\(S_t\)</span> is</p>
+<p><span class="math display">\[
+\widetilde S_t=\frac{S_t}{B_t}.
+\]</span></p>
+<p>Discounting converts future dollars into time-<span class="math inline">\(0\)</span> dollars. Many pricing formulas are simplest when written in terms of discounted values.</p>
+<div class="definition">
+<p><strong>Definition 1.2 (Discounted price).</strong> Given a riskless account <span class="math inline">\(B_t&gt;0\)</span>, the discounted price of an asset <span class="math inline">\(S_t\)</span> is</p>
+<p><span class="math display">\[
+\widetilde S_t=\frac{S_t}{B_t}.
+\]</span></p>
+</div>
+</section>
+<section id="states-of-the-world-and-payoff-vectors" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="states-of-the-world-and-payoff-vectors"><span class="header-section-number">4.5</span> 1.4 States of the World and Payoff Vectors</h2>
+<p>In a one-period model, uncertainty can be represented by a finite set of possible states:</p>
+<p><span class="math display">\[
+\Omega=\{\omega_1,\omega_2,\ldots,\omega_m\}.
+\]</span></p>
+<p>A payoff at time <span class="math inline">\(1\)</span> is a function</p>
+<p><span class="math display">\[
+X:\Omega\to \mathbb R.
+\]</span></p>
+<p>Since <span class="math inline">\(\Omega\)</span> has <span class="math inline">\(m\)</span> states, we may identify <span class="math inline">\(X\)</span> with a vector in <span class="math inline">\(\mathbb R^m\)</span>:</p>
+<p><span class="math display">\[
+X=\begin{pmatrix}
+X(\omega_1)\\
+X(\omega_2)\\
+\vdots\\
+X(\omega_m)
+\end{pmatrix}.
+\]</span></p>
+<p>This is the first major connection between finance and linear algebra:</p>
+<blockquote class="blockquote">
+<p>Future cash flows are vectors; portfolios form linear combinations of payoff vectors.</p>
+</blockquote>
+<p>Suppose there are <span class="math inline">\(d\)</span> traded assets. Let <span class="math inline">\(S_0^j\)</span> be the time-<span class="math inline">\(0\)</span> price of asset <span class="math inline">\(j\)</span>, and let <span class="math inline">\(S_1^j(\omega_i)\)</span> be its time-<span class="math inline">\(1\)</span> payoff in state <span class="math inline">\(\omega_i\)</span>. A portfolio is a vector</p>
+<p><span class="math display">\[
+\theta=(\theta_1,\ldots,\theta_d)^\top,
+\]</span></p>
+<p>where <span class="math inline">\(\theta_j\)</span> is the number of units held in asset <span class="math inline">\(j\)</span>.</p>
+<p>The initial cost of the portfolio is</p>
+<p><span class="math display">\[
+V_0(\theta)=\sum_{j=1}^d \theta_jS_0^j.
+\]</span></p>
+<p>The future payoff is</p>
+<p><span class="math display">\[
+V_1(\theta,\omega_i)=\sum_{j=1}^d \theta_jS_1^j(\omega_i).
+\]</span></p>
+<p>In matrix form, let <span class="math inline">\(A\)</span> be the <span class="math inline">\(m\times d\)</span> payoff matrix whose <span class="math inline">\(j\)</span>th column is the payoff vector of asset <span class="math inline">\(j\)</span>:</p>
+<p><span class="math display">\[
+A=
+\begin{pmatrix}
+S_1^1(\omega_1) &amp; \cdots &amp; S_1^d(\omega_1)\\
+\vdots &amp; \ddots &amp; \vdots\\
+S_1^1(\omega_m) &amp; \cdots &amp; S_1^d(\omega_m)
+\end{pmatrix}.
+\]</span></p>
+<p>Then the payoff of portfolio <span class="math inline">\(\theta\)</span> is</p>
+<p><span class="math display">\[
+A\theta.
+\]</span></p>
+</section>
+<section id="portfolios-and-self-financing-trading" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="portfolios-and-self-financing-trading"><span class="header-section-number">4.6</span> 1.5 Portfolios and Self-Financing Trading</h2>
+<p>A portfolio describes holdings in assets. In a one-period model, a portfolio is chosen at time <span class="math inline">\(0\)</span> and produces a payoff at time <span class="math inline">\(1\)</span>. In a multi-period model, the portfolio may be adjusted over time.</p>
+<p>A trading strategy is <strong>self-financing</strong> if all changes in the portfolio are paid for by selling and buying assets within the portfolio, with no external cash added or removed after the initial investment.</p>
+<p>In discrete time, if <span class="math inline">\(\theta_t\)</span> denotes the holdings during the period <span class="math inline">\((t,t+1]\)</span>, then the portfolio value is</p>
+<p><span class="math display">\[
+V_t=\theta_t\cdot S_t.
+\]</span></p>
+<p>The self-financing condition says that changes in wealth come only from price changes:</p>
+<p><span class="math display">\[
+V_{t+1}-V_t=\theta_t\cdot(S_{t+1}-S_t).
+\]</span></p>
+<p>This condition matters because pricing by replication only makes sense when the replicating strategy does not secretly inject extra money.</p>
+<div class="definition">
+<p><strong>Definition 1.3 (Self-financing strategy).</strong> A trading strategy is self-financing if, after the initial portfolio is formed, all future changes in portfolio holdings are financed entirely by reallocating wealth among the traded assets.</p>
+</div>
+</section>
+<section id="arbitrage" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="arbitrage"><span class="header-section-number">4.7</span> 1.6 Arbitrage</h2>
+<p>Arbitrage is the mathematical expression of a free lunch. It is a trading strategy with no possible loss, no initial cost, and positive gain in at least one state.</p>
+<div class="definition">
+<p><strong>Definition 1.4 (Arbitrage in a one-period model).</strong> A portfolio <span class="math inline">\(\theta\)</span> is an arbitrage if</p>
+<p><span class="math display">\[
+V_0(\theta)\le 0,
+\]</span></p>
+<p><span class="math display">\[
+V_1(\theta,\omega)\ge 0
+\quad \text{for all }\omega\in\Omega,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+V_1(\theta,\omega)&gt;0
+\quad \text{for at least one }\omega\in\Omega.
+\]</span></p>
+</div>
+<p>A model with arbitrage is internally inconsistent for pricing. If a payoff can be obtained for two different prices, then buying the cheaper version and selling the more expensive version produces a riskless profit.</p>
+<p>No-arbitrage is not the statement that real markets never have mispricings. Rather, it is a modeling principle: in a liquid competitive market, large obvious arbitrages should not persist. Therefore a mathematical pricing model should not contain arbitrage opportunities as structural features.</p>
+</section>
+<section id="a-first-one-period-model" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="a-first-one-period-model"><span class="header-section-number">4.8</span> 1.7 A First One-Period Model</h2>
+<p>Consider a one-period model with two possible states: up and down.</p>
+<p>At time <span class="math inline">\(0\)</span>, a stock has price</p>
+<p><span class="math display">\[
+S_0=100.
+\]</span></p>
+<p>At time <span class="math inline">\(1\)</span>, it can be</p>
+<p><span class="math display">\[
+S_1(u)=120,\qquad S_1(d)=80.
+\]</span></p>
+<p>The riskless asset grows from</p>
+<p><span class="math display">\[
+B_0=1
+\]</span></p>
+<p>to</p>
+<p><span class="math display">\[
+B_1=1.05.
+\]</span></p>
+<p>A European call option with strike <span class="math inline">\(K=100\)</span> has payoff</p>
+<p><span class="math display">\[
+C_1=(S_1-K)^+.
+\]</span></p>
+<p>Thus</p>
+<p><span class="math display">\[
+C_1(u)=20,\qquad C_1(d)=0.
+\]</span></p>
+<p>We ask: what should <span class="math inline">\(C_0\)</span> be?</p>
+<section id="replication" class="level3" data-number="4.8.1">
+<h3 data-number="4.8.1" class="anchored" data-anchor-id="replication"><span class="header-section-number">4.8.1</span> Replication</h3>
+<p>Try to replicate the option using <span class="math inline">\(\Delta\)</span> shares of stock and <span class="math inline">\(b\)</span> dollars in the bank account at time <span class="math inline">\(0\)</span>. The time-<span class="math inline">\(1\)</span> value of this portfolio is</p>
+<p><span class="math display">\[
+\Delta S_1 + b(1.05).
+\]</span></p>
+<p>To replicate the call payoff, solve</p>
+<p><span class="math display">\[
+120\Delta+1.05b=20,
+\]</span></p>
+<p><span class="math display">\[
+80\Delta+1.05b=0.
+\]</span></p>
+<p>Subtracting the second equation from the first gives</p>
+<p><span class="math display">\[
+40\Delta=20,
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+\Delta=\frac12.
+\]</span></p>
+<p>Substituting into the second equation gives</p>
+<p><span class="math display">\[
+80\cdot \frac12+1.05b=0,
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+b=-\frac{40}{1.05}.
+\]</span></p>
+<p>Therefore the time-<span class="math inline">\(0\)</span> cost of the replicating portfolio is</p>
+<p><span class="math display">\[
+C_0=\Delta S_0+b
+=\frac12\cdot 100-\frac{40}{1.05}
+\approx 11.9048.
+\]</span></p>
+<p>The no-arbitrage price of the call is approximately <span class="math inline">\(11.9048\)</span>.</p>
+<div class="example">
+<p><strong>Example 1.1 (Pricing by replication).</strong> The option payoff <span class="math inline">\((20,0)\)</span> can be written as a linear combination of the stock payoff <span class="math inline">\((120,80)\)</span> and the bond payoff <span class="math inline">\((1.05,1.05)\)</span>:</p>
+<p><span class="math display">\[
+(20,0)=\frac12(120,80)-\frac{40}{1.05}(1.05,1.05).
+\]</span></p>
+<p>Thus the option price must equal the same linear combination of today’s prices:</p>
+<p><span class="math display">\[
+C_0=\frac12(100)-\frac{40}{1.05}.
+\]</span></p>
+</div>
+</section>
+</section>
+<section id="risk-neutral-probability" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="risk-neutral-probability"><span class="header-section-number">4.9</span> 1.8 Risk-Neutral Probability</h2>
+<p>The same price can be written as a discounted expected payoff, but not necessarily under the real-world probability.</p>
+<p>Let <span class="math inline">\(q\)</span> be the probability of the up state under a new probability measure <span class="math inline">\(\mathbb Q\)</span>. We choose <span class="math inline">\(q\)</span> so that the discounted stock price is a martingale:</p>
+<p><span class="math display">\[
+S_0=\frac{1}{1+r}\mathbb E^{\mathbb Q}[S_1].
+\]</span></p>
+<p>In this example,</p>
+<p><span class="math display">\[
+100=\frac{1}{1.05}\left(120q+80(1-q)\right).
+\]</span></p>
+<p>Therefore</p>
+<p><span class="math display">\[
+105=80+40q,
+\]</span></p>
+<p>so</p>
+<p><span class="math display">\[
+q=\frac{25}{40}=0.625.
+\]</span></p>
+<p>Then the option price is</p>
+<p><span class="math display">\[
+C_0=\frac{1}{1.05}\mathbb E^{\mathbb Q}[C_1]
+=\frac{1}{1.05}\left(0.625\cdot 20+0.375\cdot 0\right)
+\approx 11.9048.
+\]</span></p>
+<p>This agrees with replication.</p>
+<div class="definition">
+<p><strong>Definition 1.5 (Risk-neutral probability in a one-period binomial model).</strong> The risk-neutral probability <span class="math inline">\(q\)</span> is the probability under which the discounted stock price has no drift:</p>
+<p><span class="math display">\[
+S_0=\frac{1}{1+r}\left(qS_1(u)+(1-q)S_1(d)\right).
+\]</span></p>
+<p>Equivalently, if <span class="math inline">\(S_1(u)=uS_0\)</span> and <span class="math inline">\(S_1(d)=dS_0\)</span>, then</p>
+<p><span class="math display">\[
+q=\frac{(1+r)-d}{u-d}.
+\]</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>The risk-neutral probability is not introduced because investors are risk-neutral. It is introduced because no-arbitrage prices can often be written as discounted expectations under a special probability measure. This measure is a pricing tool.</p>
+</div>
+</section>
+<section id="physical-probability-versus-pricing-probability" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="physical-probability-versus-pricing-probability"><span class="header-section-number">4.10</span> 1.9 Physical Probability Versus Pricing Probability</h2>
+<p>There are two different probability measures that students must keep separate.</p>
+<p>The <strong>physical probability measure</strong>, often denoted by <span class="math inline">\(\mathbb P\)</span>, describes the statistical behavior of the market. It is used for estimation, forecasting, simulation, and risk management.</p>
+<p>The <strong>risk-neutral probability measure</strong>, often denoted by <span class="math inline">\(\mathbb Q\)</span>, is used for pricing. Under <span class="math inline">\(\mathbb Q\)</span>, discounted traded asset prices are martingales.</p>
+<p>In general,</p>
+<p><span class="math display">\[
+\mathbb P\ne \mathbb Q.
+\]</span></p>
+<p>A common beginner mistake is to price an option by taking the expected payoff under the real-world probability and then discounting. That is usually not correct. The correct no-arbitrage pricing formula uses the pricing measure:</p>
+<p><span class="math display">\[
+V_0=\frac{1}{1+r}\mathbb E^{\mathbb Q}[V_1],
+\]</span></p>
+<p>not generally</p>
+<p><span class="math display">\[
+V_0=\frac{1}{1+r}\mathbb E^{\mathbb P}[V_1].
+\]</span></p>
+<p>The real-world measure may assign a higher probability to the up state because investors expect the stock to grow. The pricing measure adjusts probabilities so that expected discounted gains of traded assets vanish.</p>
+</section>
+<section id="no-arbitrage-as-linear-algebra" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="no-arbitrage-as-linear-algebra"><span class="header-section-number">4.11</span> 1.10 No-Arbitrage as Linear Algebra</h2>
+<p>In a finite one-period model, no-arbitrage has a clean geometric interpretation.</p>
+<p>Let <span class="math inline">\(p\in\mathbb R^d\)</span> be the vector of time-<span class="math inline">\(0\)</span> asset prices, and let <span class="math inline">\(A\in\mathbb R^{m\times d}\)</span> be the matrix of time-<span class="math inline">\(1\)</span> payoffs. A portfolio <span class="math inline">\(\theta\in\mathbb R^d\)</span> has initial cost</p>
+<p><span class="math display">\[
+p\cdot \theta
+\]</span></p>
+<p>and payoff</p>
+<p><span class="math display">\[
+A\theta.
+\]</span></p>
+<p>An arbitrage exists if there is a vector <span class="math inline">\(\theta\)</span> such that</p>
+<p><span class="math display">\[
+p\cdot\theta\le 0,
+\]</span></p>
+<p><span class="math display">\[
+A\theta\ge 0,
+\]</span></p>
+<p>with strict positivity in at least one state.</p>
+<p>No-arbitrage means no such vector exists.</p>
+<p>This is a separation problem in finite-dimensional linear algebra. Roughly speaking, if no portfolio gives a free nonnegative payoff, then there exists a positive vector of state prices that assigns the correct present value to every traded payoff.</p>
+<div class="theorem">
+<p><strong>Theorem 1.1 (One-period no-arbitrage principle, informal finite-state version).</strong> In a finite one-period market, absence of arbitrage is equivalent to the existence of strictly positive state prices that correctly price all traded assets.</p>
+<p>That is, there exists a vector <span class="math inline">\(\pi=(\pi_1,\ldots,\pi_m)\)</span> with <span class="math inline">\(\pi_i&gt;0\)</span> such that</p>
+<p><span class="math display">\[
+S_0^j=\sum_{i=1}^m \pi_i S_1^j(\omega_i)
+\]</span></p>
+<p>for each traded asset <span class="math inline">\(j\)</span>.</p>
+</div>
+<p>The vector <span class="math inline">\(\pi\)</span> is called a <strong>state-price vector</strong>. It tells us the time-<span class="math inline">\(0\)</span> price of one dollar paid in a particular future state.</p>
+<p>If the riskless asset satisfies <span class="math inline">\(B_0=1\)</span> and <span class="math inline">\(B_1=1+r\)</span>, then the state prices satisfy</p>
+<p><span class="math display">\[
+\sum_{i=1}^m \pi_i=\frac{1}{1+r}.
+\]</span></p>
+<p>Therefore one can define risk-neutral probabilities by</p>
+<p><span class="math display">\[
+q_i=(1+r)\pi_i.
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+q_i&gt;0,
+\qquad
+\sum_{i=1}^m q_i=1,
+\]</span></p>
+<p>and prices can be written as discounted expectations:</p>
+<p><span class="math display">\[
+S_0^j=\frac{1}{1+r}\sum_{i=1}^m q_iS_1^j(\omega_i).
+\]</span></p>
+</section>
+<section id="complete-and-incomplete-markets" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="complete-and-incomplete-markets"><span class="header-section-number">4.12</span> 1.11 Complete and Incomplete Markets</h2>
+<p>A market is <strong>complete</strong> if every payoff can be replicated by trading the available assets. In linear algebra terms, this means that the columns of the payoff matrix span the whole payoff space.</p>
+<div class="definition">
+<p><strong>Definition 1.6 (Market completeness).</strong> In a finite one-period model with <span class="math inline">\(m\)</span> states and payoff matrix <span class="math inline">\(A\in\mathbb R^{m\times d}\)</span>, the market is complete if every payoff vector <span class="math inline">\(X\in\mathbb R^m\)</span> can be written as</p>
+<p><span class="math display">\[
+X=A\theta
+\]</span></p>
+<p>for some portfolio <span class="math inline">\(\theta\in\mathbb R^d\)</span>.</p>
+</div>
+<p>Thus the market is complete exactly when</p>
+<p><span class="math display">\[
+\operatorname{rank}(A)=m.
+\]</span></p>
+<p>If the market is complete, every payoff has a unique no-arbitrage price. If the market is incomplete, some payoffs cannot be replicated exactly. Then no-arbitrage may give a range of possible prices instead of one unique price.</p>
+<p>This distinction becomes important later for stochastic volatility, jump models, credit risk, and many realistic financial markets.</p>
+</section>
+<section id="a-small-python-check" class="level2" data-number="4.13">
+<h2 data-number="4.13" class="anchored" data-anchor-id="a-small-python-check"><span class="header-section-number">4.13</span> 1.12 A Small Python Check</h2>
+<p>The following code verifies the binomial call option calculation from Section 1.7.</p>
+<div id="ch01-binomial-call-check" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>S0 <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Su <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Sd <span class="op">=</span> <span class="dv">80</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Cu <span class="op">=</span> <span class="bu">max</span>(Su <span class="op">-</span> K, <span class="dv">0</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Cd <span class="op">=</span> <span class="bu">max</span>(Sd <span class="op">-</span> K, <span class="dv">0</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Replication: solve Delta*Su + b*(1+r) = Cu,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#                    Delta*Sd + b*(1+r) = Cd.</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Delta <span class="op">=</span> (Cu <span class="op">-</span> Cd) <span class="op">/</span> (Su <span class="op">-</span> Sd)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> (Cd <span class="op">-</span> Delta <span class="op">*</span> Sd) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>C0_replication <span class="op">=</span> Delta <span class="op">*</span> S0 <span class="op">+</span> b</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk-neutral probability</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> ((<span class="dv">1</span> <span class="op">+</span> r) <span class="op">*</span> S0 <span class="op">-</span> Sd) <span class="op">/</span> (Su <span class="op">-</span> Sd)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>C0_risk_neutral <span class="op">=</span> (q <span class="op">*</span> Cu <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">*</span> Cd) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Delta:"</span>, Delta)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bank account position:"</span>, b)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Risk-neutral probability q:"</span>, q)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Price by replication:"</span>, C0_replication)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Price by risk-neutral expectation:"</span>, C0_risk_neutral)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Delta: 0.5
+Bank account position: -38.095238095238095
+Risk-neutral probability q: 0.625
+Price by replication: 11.904761904761905
+Price by risk-neutral expectation: 11.904761904761905</code></pre>
+</div>
+</div>
+<p>The two prices agree because they are two descriptions of the same no-arbitrage principle.</p>
+</section>
+<section id="interactive-visualization-returns-and-log-returns" class="level2" data-number="4.14">
+<h2 data-number="4.14" class="anchored" data-anchor-id="interactive-visualization-returns-and-log-returns"><span class="header-section-number">4.14</span> 1.13 Interactive Visualization: Returns and Log Returns</h2>
+<p>The following small example is intentionally simple. It helps students see how simple returns and log returns differ as price changes become larger.</p>
+<div id="cell-ch01-return-comparison" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>S0 <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>S1 <span class="op">=</span> np.linspace(<span class="dv">50</span>, <span class="dv">160</span>, <span class="dv">200</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>simple_return <span class="op">=</span> (S1 <span class="op">-</span> S0) <span class="op">/</span> S0</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>log_return <span class="op">=</span> np.log(S1 <span class="op">/</span> S0)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>plt.plot(S1, simple_return, label<span class="op">=</span><span class="st">"simple return"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.plot(S1, log_return, label<span class="op">=</span><span class="st">"log return"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.axvline(S0, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"future price S1"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"return"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Simple return versus log return"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ch01-return-comparison" class="quarto-figure quarto-figure-center anchored">
+<figure class="figure">
+<p><img src="chapter-01-what-is-mathematical-finance_files/figure-html/ch01-return-comparison-output-1.png" width="600" height="376" class="figure-img"></p>
+<figcaption>Simple return and log return as functions of the future price.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For small price changes, the two curves are close. For larger changes, the difference becomes visible.</p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span>For the interactive HTML version of this book, this chapter can later include a Plotly slider that changes <span class="math inline">\(S_0\)</span> and shows the curves</p>
+<p><span class="math display">\[
+R=\frac{S_1-S_0}{S_0}
+\qquad \text{and} \qquad
+r=\log\frac{S_1}{S_0}.
+\]</span></p>
+</div>
+</section>
+<section id="what-makes-a-model-mathematical" class="level2" data-number="4.15">
+<h2 data-number="4.15" class="anchored" data-anchor-id="what-makes-a-model-mathematical"><span class="header-section-number">4.15</span> 1.14 What Makes a Model Mathematical?</h2>
+<p>A financial model is not just a collection of formulas. A mathematical model should specify:</p>
+<ol type="1">
+<li>the time set, such as <span class="math inline">\(\{0,1,\ldots,T\}\)</span> or <span class="math inline">\([0,T]\)</span>;</li>
+<li>the state space <span class="math inline">\(\Omega\)</span>;</li>
+<li>the information available at each time;</li>
+<li>the traded assets and their price processes;</li>
+<li>the admissible trading strategies;</li>
+<li>the rule for discounting;</li>
+<li>the probability measure used for statistical modeling;</li>
+<li>the pricing principle, usually no-arbitrage.</li>
+</ol>
+<p>Without these components, formulas can be misleading. For example, the Black–Scholes formula is not just a formula for an option price; it is the result of assumptions about continuous trading, geometric Brownian motion, constant volatility, constant interest rate, no transaction costs, and replication.</p>
+<p>The goal of this book is to make these assumptions visible.</p>
+</section>
+<section id="common-mistakes" class="level2" data-number="4.16">
+<h2 data-number="4.16" class="anchored" data-anchor-id="common-mistakes"><span class="header-section-number">4.16</span> 1.15 Common Mistakes</h2>
+<ol type="1">
+<li><strong>Confusing payoff and price.</strong> A payoff occurs in the future and may be random. A price is known today.</li>
+<li><strong>Forgetting discounting.</strong> A dollar tomorrow is not the same as a dollar today when interest rates are nonzero.</li>
+<li><strong>Using physical probabilities for pricing.</strong> The expected payoff under <span class="math inline">\(\mathbb P\)</span> is not generally the no-arbitrage price.</li>
+<li><strong>Ignoring admissible strategies.</strong> Arbitrage depends on what trading strategies are allowed.</li>
+<li><strong>Thinking no-arbitrage means no risk.</strong> No-arbitrage removes free profits; it does not remove uncertainty.</li>
+<li><strong>Treating models as reality.</strong> A model is useful when it clarifies structure and gives testable approximations.</li>
+</ol>
+</section>
+<section id="exercises" class="level2" data-number="4.17">
+<h2 data-number="4.17" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.17</span> 1.16 Exercises</h2>
+<section id="conceptual-exercises" class="level3" data-number="4.17.1">
+<h3 data-number="4.17.1" class="anchored" data-anchor-id="conceptual-exercises"><span class="header-section-number">4.17.1</span> Conceptual exercises</h3>
+<ol type="1">
+<li>Explain the difference between a price and a payoff.</li>
+<li>Explain why discounting is necessary when comparing cash flows at different times.</li>
+<li>Give an example of a situation where simple returns are more convenient than log returns.</li>
+<li>Give an example of a situation where log returns are more convenient than simple returns.</li>
+<li>Explain why an arbitrage opportunity is a mathematical inconsistency in a pricing model.</li>
+<li>Explain the difference between <span class="math inline">\(\mathbb P\)</span> and <span class="math inline">\(\mathbb Q\)</span>.</li>
+</ol>
+</section>
+<section id="computational-exercises" class="level3" data-number="4.17.2">
+<h3 data-number="4.17.2" class="anchored" data-anchor-id="computational-exercises"><span class="header-section-number">4.17.2</span> Computational exercises</h3>
+<ol start="7" type="1">
+<li>Suppose <span class="math inline">\(S_0=50\)</span> and <span class="math inline">\(S_1=55\)</span>. Compute the simple return and log return.</li>
+<li>Suppose a stock moves from <span class="math inline">\(100\)</span> to either <span class="math inline">\(130\)</span> or <span class="math inline">\(90\)</span>, and the interest rate is <span class="math inline">\(4\%\)</span>. Compute the risk-neutral probability.</li>
+<li>In the model from Exercise 8, price a European call option with strike <span class="math inline">\(K=100\)</span> by replication.</li>
+<li>Verify your answer to Exercise 9 using discounted risk-neutral expectation.</li>
+</ol>
+</section>
+<section id="linear-algebra-exercises" class="level3" data-number="4.17.3">
+<h3 data-number="4.17.3" class="anchored" data-anchor-id="linear-algebra-exercises"><span class="header-section-number">4.17.3</span> Linear algebra exercises</h3>
+<ol start="11" type="1">
+<li>Consider a one-period model with three states and two risky assets. The payoff matrix is</li>
+</ol>
+<p><span class="math display">\[
+A=
+\begin{pmatrix}
+2 &amp; 1\\
+1 &amp; 1\\
+0 &amp; 1
+\end{pmatrix}.
+\]</span></p>
+<p>Determine whether the payoff <span class="math inline">\(X=(1,1,1)^\top\)</span> can be replicated.</p>
+<ol start="12" type="1">
+<li>In the same model, determine whether the payoff <span class="math inline">\(Y=(1,0,1)^\top\)</span> can be replicated.</li>
+<li>Explain the relationship between market completeness and the rank of the payoff matrix.</li>
+<li>Suppose a payoff matrix has rank less than the number of states. What does this imply about completeness?</li>
+</ol>
+</section>
+<section id="proof-based-exercises" class="level3" data-number="4.17.4">
+<h3 data-number="4.17.4" class="anchored" data-anchor-id="proof-based-exercises"><span class="header-section-number">4.17.4</span> Proof-based exercises</h3>
+<ol start="15" type="1">
+<li>Prove that gross returns multiply over time:</li>
+</ol>
+<p><span class="math display">\[
+\frac{S_T}{S_0}=\prod_{t=1}^T \frac{S_t}{S_{t-1}}.
+\]</span></p>
+<ol start="16" type="1">
+<li>Prove that log returns add over time:</li>
+</ol>
+<p><span class="math display">\[
+\log\frac{S_T}{S_0}=\sum_{t=1}^T \log\frac{S_t}{S_{t-1}}.
+\]</span></p>
+<ol start="17" type="1">
+<li>In a one-period binomial model, derive the formula</li>
+</ol>
+<p><span class="math display">\[
+q=\frac{(1+r)-d}{u-d}.
+\]</span></p>
+<ol start="18" type="1">
+<li>Show that the no-arbitrage condition for the binomial stock model is</li>
+</ol>
+<p><span class="math display">\[
+d&lt;1+r&lt;u.
+\]</span></p>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="4.18">
+<h2 data-number="4.18" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">4.18</span> 1.17 Chapter Summary</h2>
+<p>This chapter introduced mathematical finance as the study of uncertain cash flows, prices, portfolios, and information. The main ideas are:</p>
+<ul>
+<li>prices today are different from future payoffs;</li>
+<li>returns measure relative changes in price;</li>
+<li>discounting converts future cash flows into present value;</li>
+<li>portfolios create linear combinations of payoff vectors;</li>
+<li>arbitrage is a free-lunch trading strategy and should be excluded from a pricing model;</li>
+<li>one-period pricing can be understood through replication, state prices, and risk-neutral probabilities;</li>
+<li>the physical probability measure <span class="math inline">\(\mathbb P\)</span> describes statistical behavior, while the pricing measure <span class="math inline">\(\mathbb Q\)</span> supports no-arbitrage valuation;</li>
+<li>market completeness is a linear algebra condition.</li>
+</ul>
+<p>The next chapter studies discounting, compounding, present value, future value, and bond prices in greater detail.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../roadmap.html" class="pagination-link" aria-label="Roadmap">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Roadmap</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/chapter-02-discounting-and-compounding.html" class="pagination-link" aria-label="Chapter 2. Time Value of Money and Discounting">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 2. Time Value of Money and Discounting</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Chapter 1. What Is Mathematical Finance?"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>::: {.chapter-objectives}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Learning Goals</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>By the end of this chapter, students should be able to:</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>describe mathematical finance as the study of prices, cash flows, portfolios, uncertainty, and information;</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>distinguish prices, payoffs, simple returns, log returns, and portfolio values;</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>explain why arbitrage is a mathematical inconsistency in a financial model;</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>represent one-period asset payoffs as vectors and portfolios as linear combinations;</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>connect no-arbitrage pricing with linear algebra, probability, and discounting;</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>explain the difference between the real-world probability measure and the pricing probability measure;</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>understand the role of models: useful approximations, not exact descriptions of markets.</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>::: {.hero-box}</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>Mathematical finance begins with a simple question: **what is a fair price today for a future uncertain cash flow?**</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>The answer is not just a formula. It requires a model of uncertainty, a model of information, and a precise rule describing what trading strategies are allowed.</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.1 Why Mathematical Finance?</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>A financial asset has a price today and an uncertain value in the future.  A derivative is a contract whose payoff depends on one or more underlying assets.  A portfolio is a collection of positions in assets.  Mathematical finance studies these objects using probability, linear algebra, optimization, stochastic processes, and numerical computation.</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>The central mathematical problem is this:</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Given a future payoff, determine its present value under assumptions that exclude arbitrage.</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>For example, a European call option with strike $K$ and maturity $T$ pays</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>(S_T-K)^+ = \max(S_T-K,0)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>at time $T$.  Its value today depends on the possible future values of $S_T$, the interest rate, the market information, and whether the payoff can be replicated by trading other assets.</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>This book develops the mathematical ideas behind such questions.  We begin in discrete time, where the main ideas are transparent.  Later chapters move to Brownian motion, stochastic calculus, Black--Scholes theory, interest-rate models, risk measures, and portfolio optimization.</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.2 Prices, Payoffs, and Returns</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>Let $S_t$ denote the price of an asset at time $t$.  In a deterministic setting, $S_t$ is just a number.  In a stochastic model, $S_t$ is a random variable because future prices are uncertain.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Simple return</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>The **simple return** from time $t$ to time $t+1$ is</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>R_{t+1}=\frac{S_{t+1}-S_t}{S_t}.</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>Equivalently,</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>S_{t+1}=S_t(1+R_{t+1}).</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>The simple return measures relative gain or loss.  If $S_t=100$ and $S_{t+1}=108$, then $R_{t+1}=0.08$.</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="fu">### Gross return</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>The **gross return** is</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>G_{t+1}=1+R_{t+1}=\frac{S_{t+1}}{S_t}.</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>Gross returns multiply naturally over time:</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>\frac{S_T}{S_0}=G_1G_2\cdots G_T.</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="fu">### Log return</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>The **log return** is</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>r_{t+1}=\log \frac{S_{t+1}}{S_t}.</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>Log returns add naturally over time:</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>\log\frac{S_T}{S_0}=r_1+r_2+\cdots+r_T.</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>This additive property is one reason log returns are common in probability models and statistical estimation.</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>**Definition 1.1 (Price process).**  A price process is a sequence of random variables</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>S_0,S_1,\ldots,S_T,</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>where $S_t$ represents the price of an asset at time $t$.  The value $S_0$ is usually known at time $0$, while $S_1,\ldots,S_T$ may be random.</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>::: {.remark}</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>Simple returns are natural for portfolio accounting.  Log returns are natural for probability modeling.  They are close when returns are small because</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>\log(1+x)\approx x</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>for small $x$.</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.3 Riskless Asset and Discounting</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>A riskless asset, often called a bank account or money-market account, grows at a known rate.  In a one-period model with interest rate $r$, one dollar invested at time $0$ becomes $1+r$ dollars at time $1$.</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>Let</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>B_0=1, \qquad B_1=1+r.</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>If a deterministic cash flow $X$ is received at time $1$, its present value is</span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>\frac{X}{1+r}.</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>More generally, if a riskless bank account satisfies</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>B_t=(1+r)^t,</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>then the discounted value of a price process $S_t$ is</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>\widetilde S_t=\frac{S_t}{B_t}.</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>Discounting converts future dollars into time-$0$ dollars.  Many pricing formulas are simplest when written in terms of discounted values.</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>**Definition 1.2 (Discounted price).**  Given a riskless account $B_t&gt;0$, the discounted price of an asset $S_t$ is</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>\widetilde S_t=\frac{S_t}{B_t}.</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.4 States of the World and Payoff Vectors</span></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a>In a one-period model, uncertainty can be represented by a finite set of possible states:</span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a>\Omega=<span class="sc">\{</span>\omega_1,\omega_2,\ldots,\omega_m<span class="sc">\}</span>.</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>A payoff at time $1$ is a function</span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a>X:\Omega\to \mathbb R.</span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>Since $\Omega$ has $m$ states, we may identify $X$ with a vector in $\mathbb R^m$:</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a>X=\begin{pmatrix}</span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a>X(\omega_1)<span class="sc">\\</span></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a>X(\omega_2)<span class="sc">\\</span></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a>\vdots<span class="sc">\\</span></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a>X(\omega_m)</span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}.</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a>This is the first major connection between finance and linear algebra:</span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Future cash flows are vectors; portfolios form linear combinations of payoff vectors.</span></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a>Suppose there are $d$ traded assets.  Let $S_0^j$ be the time-$0$ price of asset $j$, and let $S_1^j(\omega_i)$ be its time-$1$ payoff in state $\omega_i$.  A portfolio is a vector</span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a>\theta=(\theta_1,\ldots,\theta_d)^\top,</span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a>where $\theta_j$ is the number of units held in asset $j$.</span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a>The initial cost of the portfolio is</span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>V_0(\theta)=\sum_{j=1}^d \theta_jS_0^j.</span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>The future payoff is</span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>V_1(\theta,\omega_i)=\sum_{j=1}^d \theta_jS_1^j(\omega_i).</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a>In matrix form, let $A$ be the $m\times d$ payoff matrix whose $j$th column is the payoff vector of asset $j$:</span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>A=</span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>S_1^1(\omega_1) &amp; \cdots &amp; S_1^d(\omega_1)<span class="sc">\\</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>\vdots &amp; \ddots &amp; \vdots<span class="sc">\\</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>S_1^1(\omega_m) &amp; \cdots &amp; S_1^d(\omega_m)</span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}.</span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>Then the payoff of portfolio $\theta$ is</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>A\theta.</span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.5 Portfolios and Self-Financing Trading</span></span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>A portfolio describes holdings in assets.  In a one-period model, a portfolio is chosen at time $0$ and produces a payoff at time $1$.  In a multi-period model, the portfolio may be adjusted over time.</span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a>A trading strategy is **self-financing** if all changes in the portfolio are paid for by selling and buying assets within the portfolio, with no external cash added or removed after the initial investment.</span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a>In discrete time, if $\theta_t$ denotes the holdings during the period $(t,t+1]$, then the portfolio value is</span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a>V_t=\theta_t\cdot S_t.</span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a>The self-financing condition says that changes in wealth come only from price changes:</span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-232"><a href="#cb4-232" aria-hidden="true" tabindex="-1"></a>V_{t+1}-V_t=\theta_t\cdot(S_{t+1}-S_t).</span>
+<span id="cb4-233"><a href="#cb4-233" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-234"><a href="#cb4-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-235"><a href="#cb4-235" aria-hidden="true" tabindex="-1"></a>This condition matters because pricing by replication only makes sense when the replicating strategy does not secretly inject extra money.</span>
+<span id="cb4-236"><a href="#cb4-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-237"><a href="#cb4-237" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-238"><a href="#cb4-238" aria-hidden="true" tabindex="-1"></a>**Definition 1.3 (Self-financing strategy).**  A trading strategy is self-financing if, after the initial portfolio is formed, all future changes in portfolio holdings are financed entirely by reallocating wealth among the traded assets.</span>
+<span id="cb4-239"><a href="#cb4-239" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-240"><a href="#cb4-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-241"><a href="#cb4-241" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.6 Arbitrage</span></span>
+<span id="cb4-242"><a href="#cb4-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a>Arbitrage is the mathematical expression of a free lunch.  It is a trading strategy with no possible loss, no initial cost, and positive gain in at least one state.</span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>**Definition 1.4 (Arbitrage in a one-period model).**  A portfolio $\theta$ is an arbitrage if</span>
+<span id="cb4-247"><a href="#cb4-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-248"><a href="#cb4-248" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-249"><a href="#cb4-249" aria-hidden="true" tabindex="-1"></a>V_0(\theta)\le 0,</span>
+<span id="cb4-250"><a href="#cb4-250" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-251"><a href="#cb4-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-252"><a href="#cb4-252" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-253"><a href="#cb4-253" aria-hidden="true" tabindex="-1"></a>V_1(\theta,\omega)\ge 0</span>
+<span id="cb4-254"><a href="#cb4-254" aria-hidden="true" tabindex="-1"></a>\quad \text{for all }\omega\in\Omega,</span>
+<span id="cb4-255"><a href="#cb4-255" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-256"><a href="#cb4-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-257"><a href="#cb4-257" aria-hidden="true" tabindex="-1"></a>and</span>
+<span id="cb4-258"><a href="#cb4-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-259"><a href="#cb4-259" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-260"><a href="#cb4-260" aria-hidden="true" tabindex="-1"></a>V_1(\theta,\omega)&gt;0</span>
+<span id="cb4-261"><a href="#cb4-261" aria-hidden="true" tabindex="-1"></a>\quad \text{for at least one }\omega\in\Omega.</span>
+<span id="cb4-262"><a href="#cb4-262" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-263"><a href="#cb4-263" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-264"><a href="#cb4-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-265"><a href="#cb4-265" aria-hidden="true" tabindex="-1"></a>A model with arbitrage is internally inconsistent for pricing.  If a payoff can be obtained for two different prices, then buying the cheaper version and selling the more expensive version produces a riskless profit.</span>
+<span id="cb4-266"><a href="#cb4-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-267"><a href="#cb4-267" aria-hidden="true" tabindex="-1"></a>No-arbitrage is not the statement that real markets never have mispricings.  Rather, it is a modeling principle: in a liquid competitive market, large obvious arbitrages should not persist.  Therefore a mathematical pricing model should not contain arbitrage opportunities as structural features.</span>
+<span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.7 A First One-Period Model</span></span>
+<span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a>Consider a one-period model with two possible states: up and down.</span>
+<span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a>At time $0$, a stock has price</span>
+<span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a>S_0=100.</span>
+<span id="cb4-277"><a href="#cb4-277" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a>At time $1$, it can be</span>
+<span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>S_1(u)=120,\qquad S_1(d)=80.</span>
+<span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a>The riskless asset grows from</span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a>B_0=1</span>
+<span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a>to</span>
+<span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a>B_1=1.05.</span>
+<span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-297"><a href="#cb4-297" aria-hidden="true" tabindex="-1"></a>A European call option with strike $K=100$ has payoff</span>
+<span id="cb4-298"><a href="#cb4-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-299"><a href="#cb4-299" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-300"><a href="#cb4-300" aria-hidden="true" tabindex="-1"></a>C_1=(S_1-K)^+.</span>
+<span id="cb4-301"><a href="#cb4-301" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-302"><a href="#cb4-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-303"><a href="#cb4-303" aria-hidden="true" tabindex="-1"></a>Thus</span>
+<span id="cb4-304"><a href="#cb4-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-305"><a href="#cb4-305" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-306"><a href="#cb4-306" aria-hidden="true" tabindex="-1"></a>C_1(u)=20,\qquad C_1(d)=0.</span>
+<span id="cb4-307"><a href="#cb4-307" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-308"><a href="#cb4-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-309"><a href="#cb4-309" aria-hidden="true" tabindex="-1"></a>We ask: what should $C_0$ be?</span>
+<span id="cb4-310"><a href="#cb4-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-311"><a href="#cb4-311" aria-hidden="true" tabindex="-1"></a><span class="fu">### Replication</span></span>
+<span id="cb4-312"><a href="#cb4-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-313"><a href="#cb4-313" aria-hidden="true" tabindex="-1"></a>Try to replicate the option using $\Delta$ shares of stock and $b$ dollars in the bank account at time $0$.  The time-$1$ value of this portfolio is</span>
+<span id="cb4-314"><a href="#cb4-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-315"><a href="#cb4-315" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-316"><a href="#cb4-316" aria-hidden="true" tabindex="-1"></a>\Delta S_1 + b(1.05).</span>
+<span id="cb4-317"><a href="#cb4-317" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-318"><a href="#cb4-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-319"><a href="#cb4-319" aria-hidden="true" tabindex="-1"></a>To replicate the call payoff, solve</span>
+<span id="cb4-320"><a href="#cb4-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-321"><a href="#cb4-321" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-322"><a href="#cb4-322" aria-hidden="true" tabindex="-1"></a>120\Delta+1.05b=20,</span>
+<span id="cb4-323"><a href="#cb4-323" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-324"><a href="#cb4-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-325"><a href="#cb4-325" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-326"><a href="#cb4-326" aria-hidden="true" tabindex="-1"></a>80\Delta+1.05b=0.</span>
+<span id="cb4-327"><a href="#cb4-327" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-328"><a href="#cb4-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-329"><a href="#cb4-329" aria-hidden="true" tabindex="-1"></a>Subtracting the second equation from the first gives</span>
+<span id="cb4-330"><a href="#cb4-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-331"><a href="#cb4-331" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-332"><a href="#cb4-332" aria-hidden="true" tabindex="-1"></a>40\Delta=20,</span>
+<span id="cb4-333"><a href="#cb4-333" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-334"><a href="#cb4-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-335"><a href="#cb4-335" aria-hidden="true" tabindex="-1"></a>so</span>
+<span id="cb4-336"><a href="#cb4-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-337"><a href="#cb4-337" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-338"><a href="#cb4-338" aria-hidden="true" tabindex="-1"></a>\Delta=\frac12.</span>
+<span id="cb4-339"><a href="#cb4-339" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-340"><a href="#cb4-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-341"><a href="#cb4-341" aria-hidden="true" tabindex="-1"></a>Substituting into the second equation gives</span>
+<span id="cb4-342"><a href="#cb4-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-343"><a href="#cb4-343" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-344"><a href="#cb4-344" aria-hidden="true" tabindex="-1"></a>80\cdot \frac12+1.05b=0,</span>
+<span id="cb4-345"><a href="#cb4-345" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-346"><a href="#cb4-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-347"><a href="#cb4-347" aria-hidden="true" tabindex="-1"></a>so</span>
+<span id="cb4-348"><a href="#cb4-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-349"><a href="#cb4-349" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-350"><a href="#cb4-350" aria-hidden="true" tabindex="-1"></a>b=-\frac{40}{1.05}.</span>
+<span id="cb4-351"><a href="#cb4-351" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-352"><a href="#cb4-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-353"><a href="#cb4-353" aria-hidden="true" tabindex="-1"></a>Therefore the time-$0$ cost of the replicating portfolio is</span>
+<span id="cb4-354"><a href="#cb4-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-355"><a href="#cb4-355" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-356"><a href="#cb4-356" aria-hidden="true" tabindex="-1"></a>C_0=\Delta S_0+b</span>
+<span id="cb4-357"><a href="#cb4-357" aria-hidden="true" tabindex="-1"></a>=\frac12\cdot 100-\frac{40}{1.05}</span>
+<span id="cb4-358"><a href="#cb4-358" aria-hidden="true" tabindex="-1"></a>\approx 11.9048.</span>
+<span id="cb4-359"><a href="#cb4-359" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-360"><a href="#cb4-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-361"><a href="#cb4-361" aria-hidden="true" tabindex="-1"></a>The no-arbitrage price of the call is approximately $11.9048$.</span>
+<span id="cb4-362"><a href="#cb4-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-363"><a href="#cb4-363" aria-hidden="true" tabindex="-1"></a>::: {.example}</span>
+<span id="cb4-364"><a href="#cb4-364" aria-hidden="true" tabindex="-1"></a>**Example 1.1 (Pricing by replication).**  The option payoff $(20,0)$ can be written as a linear combination of the stock payoff $(120,80)$ and the bond payoff $(1.05,1.05)$:</span>
+<span id="cb4-365"><a href="#cb4-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-366"><a href="#cb4-366" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-367"><a href="#cb4-367" aria-hidden="true" tabindex="-1"></a>(20,0)=\frac12(120,80)-\frac{40}{1.05}(1.05,1.05).</span>
+<span id="cb4-368"><a href="#cb4-368" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-369"><a href="#cb4-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-370"><a href="#cb4-370" aria-hidden="true" tabindex="-1"></a>Thus the option price must equal the same linear combination of today's prices:</span>
+<span id="cb4-371"><a href="#cb4-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-372"><a href="#cb4-372" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-373"><a href="#cb4-373" aria-hidden="true" tabindex="-1"></a>C_0=\frac12(100)-\frac{40}{1.05}.</span>
+<span id="cb4-374"><a href="#cb4-374" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-375"><a href="#cb4-375" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-376"><a href="#cb4-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-377"><a href="#cb4-377" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.8 Risk-Neutral Probability</span></span>
+<span id="cb4-378"><a href="#cb4-378" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-379"><a href="#cb4-379" aria-hidden="true" tabindex="-1"></a>The same price can be written as a discounted expected payoff, but not necessarily under the real-world probability.</span>
+<span id="cb4-380"><a href="#cb4-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-381"><a href="#cb4-381" aria-hidden="true" tabindex="-1"></a>Let $q$ be the probability of the up state under a new probability measure $\mathbb Q$.  We choose $q$ so that the discounted stock price is a martingale:</span>
+<span id="cb4-382"><a href="#cb4-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-383"><a href="#cb4-383" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-384"><a href="#cb4-384" aria-hidden="true" tabindex="-1"></a>S_0=\frac{1}{1+r}\mathbb E^{\mathbb Q}<span class="co">[</span><span class="ot">S_1</span><span class="co">]</span>.</span>
+<span id="cb4-385"><a href="#cb4-385" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-386"><a href="#cb4-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-387"><a href="#cb4-387" aria-hidden="true" tabindex="-1"></a>In this example,</span>
+<span id="cb4-388"><a href="#cb4-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-389"><a href="#cb4-389" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-390"><a href="#cb4-390" aria-hidden="true" tabindex="-1"></a>100=\frac{1}{1.05}\left(120q+80(1-q)\right).</span>
+<span id="cb4-391"><a href="#cb4-391" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-392"><a href="#cb4-392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-393"><a href="#cb4-393" aria-hidden="true" tabindex="-1"></a>Therefore</span>
+<span id="cb4-394"><a href="#cb4-394" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-395"><a href="#cb4-395" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-396"><a href="#cb4-396" aria-hidden="true" tabindex="-1"></a>105=80+40q,</span>
+<span id="cb4-397"><a href="#cb4-397" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-398"><a href="#cb4-398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-399"><a href="#cb4-399" aria-hidden="true" tabindex="-1"></a>so</span>
+<span id="cb4-400"><a href="#cb4-400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-401"><a href="#cb4-401" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-402"><a href="#cb4-402" aria-hidden="true" tabindex="-1"></a>q=\frac{25}{40}=0.625.</span>
+<span id="cb4-403"><a href="#cb4-403" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-404"><a href="#cb4-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-405"><a href="#cb4-405" aria-hidden="true" tabindex="-1"></a>Then the option price is</span>
+<span id="cb4-406"><a href="#cb4-406" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-407"><a href="#cb4-407" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-408"><a href="#cb4-408" aria-hidden="true" tabindex="-1"></a>C_0=\frac{1}{1.05}\mathbb E^{\mathbb Q}<span class="co">[</span><span class="ot">C_1</span><span class="co">]</span></span>
+<span id="cb4-409"><a href="#cb4-409" aria-hidden="true" tabindex="-1"></a>=\frac{1}{1.05}\left(0.625\cdot 20+0.375\cdot 0\right)</span>
+<span id="cb4-410"><a href="#cb4-410" aria-hidden="true" tabindex="-1"></a>\approx 11.9048.</span>
+<span id="cb4-411"><a href="#cb4-411" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-412"><a href="#cb4-412" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-413"><a href="#cb4-413" aria-hidden="true" tabindex="-1"></a>This agrees with replication.</span>
+<span id="cb4-414"><a href="#cb4-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-415"><a href="#cb4-415" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-416"><a href="#cb4-416" aria-hidden="true" tabindex="-1"></a>**Definition 1.5 (Risk-neutral probability in a one-period binomial model).**  The risk-neutral probability $q$ is the probability under which the discounted stock price has no drift:</span>
+<span id="cb4-417"><a href="#cb4-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-418"><a href="#cb4-418" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-419"><a href="#cb4-419" aria-hidden="true" tabindex="-1"></a>S_0=\frac{1}{1+r}\left(qS_1(u)+(1-q)S_1(d)\right).</span>
+<span id="cb4-420"><a href="#cb4-420" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-421"><a href="#cb4-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-422"><a href="#cb4-422" aria-hidden="true" tabindex="-1"></a>Equivalently, if $S_1(u)=uS_0$ and $S_1(d)=dS_0$, then</span>
+<span id="cb4-423"><a href="#cb4-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-424"><a href="#cb4-424" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-425"><a href="#cb4-425" aria-hidden="true" tabindex="-1"></a>q=\frac{(1+r)-d}{u-d}.</span>
+<span id="cb4-426"><a href="#cb4-426" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-427"><a href="#cb4-427" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-428"><a href="#cb4-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-429"><a href="#cb4-429" aria-hidden="true" tabindex="-1"></a>::: {.remark}</span>
+<span id="cb4-430"><a href="#cb4-430" aria-hidden="true" tabindex="-1"></a>The risk-neutral probability is not introduced because investors are risk-neutral.  It is introduced because no-arbitrage prices can often be written as discounted expectations under a special probability measure.  This measure is a pricing tool.</span>
+<span id="cb4-431"><a href="#cb4-431" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-432"><a href="#cb4-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-433"><a href="#cb4-433" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.9 Physical Probability Versus Pricing Probability</span></span>
+<span id="cb4-434"><a href="#cb4-434" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-435"><a href="#cb4-435" aria-hidden="true" tabindex="-1"></a>There are two different probability measures that students must keep separate.</span>
+<span id="cb4-436"><a href="#cb4-436" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-437"><a href="#cb4-437" aria-hidden="true" tabindex="-1"></a>The **physical probability measure**, often denoted by $\mathbb P$, describes the statistical behavior of the market.  It is used for estimation, forecasting, simulation, and risk management.</span>
+<span id="cb4-438"><a href="#cb4-438" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-439"><a href="#cb4-439" aria-hidden="true" tabindex="-1"></a>The **risk-neutral probability measure**, often denoted by $\mathbb Q$, is used for pricing.  Under $\mathbb Q$, discounted traded asset prices are martingales.</span>
+<span id="cb4-440"><a href="#cb4-440" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-441"><a href="#cb4-441" aria-hidden="true" tabindex="-1"></a>In general,</span>
+<span id="cb4-442"><a href="#cb4-442" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-443"><a href="#cb4-443" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-444"><a href="#cb4-444" aria-hidden="true" tabindex="-1"></a>\mathbb P\ne \mathbb Q.</span>
+<span id="cb4-445"><a href="#cb4-445" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-446"><a href="#cb4-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-447"><a href="#cb4-447" aria-hidden="true" tabindex="-1"></a>A common beginner mistake is to price an option by taking the expected payoff under the real-world probability and then discounting.  That is usually not correct.  The correct no-arbitrage pricing formula uses the pricing measure:</span>
+<span id="cb4-448"><a href="#cb4-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-449"><a href="#cb4-449" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-450"><a href="#cb4-450" aria-hidden="true" tabindex="-1"></a>V_0=\frac{1}{1+r}\mathbb E^{\mathbb Q}<span class="co">[</span><span class="ot">V_1</span><span class="co">]</span>,</span>
+<span id="cb4-451"><a href="#cb4-451" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-452"><a href="#cb4-452" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-453"><a href="#cb4-453" aria-hidden="true" tabindex="-1"></a>not generally</span>
+<span id="cb4-454"><a href="#cb4-454" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-455"><a href="#cb4-455" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-456"><a href="#cb4-456" aria-hidden="true" tabindex="-1"></a>V_0=\frac{1}{1+r}\mathbb E^{\mathbb P}<span class="co">[</span><span class="ot">V_1</span><span class="co">]</span>.</span>
+<span id="cb4-457"><a href="#cb4-457" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-458"><a href="#cb4-458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-459"><a href="#cb4-459" aria-hidden="true" tabindex="-1"></a>The real-world measure may assign a higher probability to the up state because investors expect the stock to grow.  The pricing measure adjusts probabilities so that expected discounted gains of traded assets vanish.</span>
+<span id="cb4-460"><a href="#cb4-460" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-461"><a href="#cb4-461" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.10 No-Arbitrage as Linear Algebra</span></span>
+<span id="cb4-462"><a href="#cb4-462" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-463"><a href="#cb4-463" aria-hidden="true" tabindex="-1"></a>In a finite one-period model, no-arbitrage has a clean geometric interpretation.</span>
+<span id="cb4-464"><a href="#cb4-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-465"><a href="#cb4-465" aria-hidden="true" tabindex="-1"></a>Let $p\in\mathbb R^d$ be the vector of time-$0$ asset prices, and let $A\in\mathbb R^{m\times d}$ be the matrix of time-$1$ payoffs.  A portfolio $\theta\in\mathbb R^d$ has initial cost</span>
+<span id="cb4-466"><a href="#cb4-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-467"><a href="#cb4-467" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-468"><a href="#cb4-468" aria-hidden="true" tabindex="-1"></a>p\cdot \theta</span>
+<span id="cb4-469"><a href="#cb4-469" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-470"><a href="#cb4-470" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-471"><a href="#cb4-471" aria-hidden="true" tabindex="-1"></a>and payoff</span>
+<span id="cb4-472"><a href="#cb4-472" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-473"><a href="#cb4-473" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-474"><a href="#cb4-474" aria-hidden="true" tabindex="-1"></a>A\theta.</span>
+<span id="cb4-475"><a href="#cb4-475" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-476"><a href="#cb4-476" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-477"><a href="#cb4-477" aria-hidden="true" tabindex="-1"></a>An arbitrage exists if there is a vector $\theta$ such that</span>
+<span id="cb4-478"><a href="#cb4-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-479"><a href="#cb4-479" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-480"><a href="#cb4-480" aria-hidden="true" tabindex="-1"></a>p\cdot\theta\le 0,</span>
+<span id="cb4-481"><a href="#cb4-481" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-482"><a href="#cb4-482" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-483"><a href="#cb4-483" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-484"><a href="#cb4-484" aria-hidden="true" tabindex="-1"></a>A\theta\ge 0,</span>
+<span id="cb4-485"><a href="#cb4-485" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-486"><a href="#cb4-486" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-487"><a href="#cb4-487" aria-hidden="true" tabindex="-1"></a>with strict positivity in at least one state.</span>
+<span id="cb4-488"><a href="#cb4-488" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-489"><a href="#cb4-489" aria-hidden="true" tabindex="-1"></a>No-arbitrage means no such vector exists.</span>
+<span id="cb4-490"><a href="#cb4-490" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-491"><a href="#cb4-491" aria-hidden="true" tabindex="-1"></a>This is a separation problem in finite-dimensional linear algebra.  Roughly speaking, if no portfolio gives a free nonnegative payoff, then there exists a positive vector of state prices that assigns the correct present value to every traded payoff.</span>
+<span id="cb4-492"><a href="#cb4-492" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-493"><a href="#cb4-493" aria-hidden="true" tabindex="-1"></a>::: {.theorem}</span>
+<span id="cb4-494"><a href="#cb4-494" aria-hidden="true" tabindex="-1"></a>**Theorem 1.1 (One-period no-arbitrage principle, informal finite-state version).**  In a finite one-period market, absence of arbitrage is equivalent to the existence of strictly positive state prices that correctly price all traded assets.</span>
+<span id="cb4-495"><a href="#cb4-495" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-496"><a href="#cb4-496" aria-hidden="true" tabindex="-1"></a>That is, there exists a vector $\pi=(\pi_1,\ldots,\pi_m)$ with $\pi_i&gt;0$ such that</span>
+<span id="cb4-497"><a href="#cb4-497" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-498"><a href="#cb4-498" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-499"><a href="#cb4-499" aria-hidden="true" tabindex="-1"></a>S_0^j=\sum_{i=1}^m \pi_i S_1^j(\omega_i)</span>
+<span id="cb4-500"><a href="#cb4-500" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-501"><a href="#cb4-501" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-502"><a href="#cb4-502" aria-hidden="true" tabindex="-1"></a>for each traded asset $j$.</span>
+<span id="cb4-503"><a href="#cb4-503" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-504"><a href="#cb4-504" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-505"><a href="#cb4-505" aria-hidden="true" tabindex="-1"></a>The vector $\pi$ is called a **state-price vector**.  It tells us the time-$0$ price of one dollar paid in a particular future state.</span>
+<span id="cb4-506"><a href="#cb4-506" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-507"><a href="#cb4-507" aria-hidden="true" tabindex="-1"></a>If the riskless asset satisfies $B_0=1$ and $B_1=1+r$, then the state prices satisfy</span>
+<span id="cb4-508"><a href="#cb4-508" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-509"><a href="#cb4-509" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-510"><a href="#cb4-510" aria-hidden="true" tabindex="-1"></a>\sum_{i=1}^m \pi_i=\frac{1}{1+r}.</span>
+<span id="cb4-511"><a href="#cb4-511" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-512"><a href="#cb4-512" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-513"><a href="#cb4-513" aria-hidden="true" tabindex="-1"></a>Therefore one can define risk-neutral probabilities by</span>
+<span id="cb4-514"><a href="#cb4-514" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-515"><a href="#cb4-515" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-516"><a href="#cb4-516" aria-hidden="true" tabindex="-1"></a>q_i=(1+r)\pi_i.</span>
+<span id="cb4-517"><a href="#cb4-517" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-518"><a href="#cb4-518" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-519"><a href="#cb4-519" aria-hidden="true" tabindex="-1"></a>Then</span>
+<span id="cb4-520"><a href="#cb4-520" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-521"><a href="#cb4-521" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-522"><a href="#cb4-522" aria-hidden="true" tabindex="-1"></a>q_i&gt;0,</span>
+<span id="cb4-523"><a href="#cb4-523" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb4-524"><a href="#cb4-524" aria-hidden="true" tabindex="-1"></a>\sum_{i=1}^m q_i=1,</span>
+<span id="cb4-525"><a href="#cb4-525" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-526"><a href="#cb4-526" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-527"><a href="#cb4-527" aria-hidden="true" tabindex="-1"></a>and prices can be written as discounted expectations:</span>
+<span id="cb4-528"><a href="#cb4-528" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-529"><a href="#cb4-529" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-530"><a href="#cb4-530" aria-hidden="true" tabindex="-1"></a>S_0^j=\frac{1}{1+r}\sum_{i=1}^m q_iS_1^j(\omega_i).</span>
+<span id="cb4-531"><a href="#cb4-531" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-532"><a href="#cb4-532" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-533"><a href="#cb4-533" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.11 Complete and Incomplete Markets</span></span>
+<span id="cb4-534"><a href="#cb4-534" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-535"><a href="#cb4-535" aria-hidden="true" tabindex="-1"></a>A market is **complete** if every payoff can be replicated by trading the available assets.  In linear algebra terms, this means that the columns of the payoff matrix span the whole payoff space.</span>
+<span id="cb4-536"><a href="#cb4-536" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-537"><a href="#cb4-537" aria-hidden="true" tabindex="-1"></a>::: {.definition}</span>
+<span id="cb4-538"><a href="#cb4-538" aria-hidden="true" tabindex="-1"></a>**Definition 1.6 (Market completeness).**  In a finite one-period model with $m$ states and payoff matrix $A\in\mathbb R^{m\times d}$, the market is complete if every payoff vector $X\in\mathbb R^m$ can be written as</span>
+<span id="cb4-539"><a href="#cb4-539" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-540"><a href="#cb4-540" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-541"><a href="#cb4-541" aria-hidden="true" tabindex="-1"></a>X=A\theta</span>
+<span id="cb4-542"><a href="#cb4-542" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-543"><a href="#cb4-543" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-544"><a href="#cb4-544" aria-hidden="true" tabindex="-1"></a>for some portfolio $\theta\in\mathbb R^d$.</span>
+<span id="cb4-545"><a href="#cb4-545" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-546"><a href="#cb4-546" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-547"><a href="#cb4-547" aria-hidden="true" tabindex="-1"></a>Thus the market is complete exactly when</span>
+<span id="cb4-548"><a href="#cb4-548" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-549"><a href="#cb4-549" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-550"><a href="#cb4-550" aria-hidden="true" tabindex="-1"></a>\operatorname{rank}(A)=m.</span>
+<span id="cb4-551"><a href="#cb4-551" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-552"><a href="#cb4-552" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-553"><a href="#cb4-553" aria-hidden="true" tabindex="-1"></a>If the market is complete, every payoff has a unique no-arbitrage price.  If the market is incomplete, some payoffs cannot be replicated exactly.  Then no-arbitrage may give a range of possible prices instead of one unique price.</span>
+<span id="cb4-554"><a href="#cb4-554" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-555"><a href="#cb4-555" aria-hidden="true" tabindex="-1"></a>This distinction becomes important later for stochastic volatility, jump models, credit risk, and many realistic financial markets.</span>
+<span id="cb4-556"><a href="#cb4-556" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-557"><a href="#cb4-557" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.12 A Small Python Check</span></span>
+<span id="cb4-558"><a href="#cb4-558" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-559"><a href="#cb4-559" aria-hidden="true" tabindex="-1"></a>The following code verifies the binomial call option calculation from Section 1.7.</span>
+<span id="cb4-560"><a href="#cb4-560" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-563"><a href="#cb4-563" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb4-564"><a href="#cb4-564" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ch01-binomial-call-check</span></span>
+<span id="cb4-565"><a href="#cb4-565" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-566"><a href="#cb4-566" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-567"><a href="#cb4-567" aria-hidden="true" tabindex="-1"></a>S0 <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb4-568"><a href="#cb4-568" aria-hidden="true" tabindex="-1"></a>Su <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb4-569"><a href="#cb4-569" aria-hidden="true" tabindex="-1"></a>Sd <span class="op">=</span> <span class="dv">80</span></span>
+<span id="cb4-570"><a href="#cb4-570" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb4-571"><a href="#cb4-571" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb4-572"><a href="#cb4-572" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-573"><a href="#cb4-573" aria-hidden="true" tabindex="-1"></a>Cu <span class="op">=</span> <span class="bu">max</span>(Su <span class="op">-</span> K, <span class="dv">0</span>)</span>
+<span id="cb4-574"><a href="#cb4-574" aria-hidden="true" tabindex="-1"></a>Cd <span class="op">=</span> <span class="bu">max</span>(Sd <span class="op">-</span> K, <span class="dv">0</span>)</span>
+<span id="cb4-575"><a href="#cb4-575" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-576"><a href="#cb4-576" aria-hidden="true" tabindex="-1"></a><span class="co"># Replication: solve Delta*Su + b*(1+r) = Cu,</span></span>
+<span id="cb4-577"><a href="#cb4-577" aria-hidden="true" tabindex="-1"></a><span class="co">#                    Delta*Sd + b*(1+r) = Cd.</span></span>
+<span id="cb4-578"><a href="#cb4-578" aria-hidden="true" tabindex="-1"></a>Delta <span class="op">=</span> (Cu <span class="op">-</span> Cd) <span class="op">/</span> (Su <span class="op">-</span> Sd)</span>
+<span id="cb4-579"><a href="#cb4-579" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> (Cd <span class="op">-</span> Delta <span class="op">*</span> Sd) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r)</span>
+<span id="cb4-580"><a href="#cb4-580" aria-hidden="true" tabindex="-1"></a>C0_replication <span class="op">=</span> Delta <span class="op">*</span> S0 <span class="op">+</span> b</span>
+<span id="cb4-581"><a href="#cb4-581" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-582"><a href="#cb4-582" aria-hidden="true" tabindex="-1"></a><span class="co"># Risk-neutral probability</span></span>
+<span id="cb4-583"><a href="#cb4-583" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> ((<span class="dv">1</span> <span class="op">+</span> r) <span class="op">*</span> S0 <span class="op">-</span> Sd) <span class="op">/</span> (Su <span class="op">-</span> Sd)</span>
+<span id="cb4-584"><a href="#cb4-584" aria-hidden="true" tabindex="-1"></a>C0_risk_neutral <span class="op">=</span> (q <span class="op">*</span> Cu <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">*</span> Cd) <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> r)</span>
+<span id="cb4-585"><a href="#cb4-585" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-586"><a href="#cb4-586" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Delta:"</span>, Delta)</span>
+<span id="cb4-587"><a href="#cb4-587" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Bank account position:"</span>, b)</span>
+<span id="cb4-588"><a href="#cb4-588" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Risk-neutral probability q:"</span>, q)</span>
+<span id="cb4-589"><a href="#cb4-589" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Price by replication:"</span>, C0_replication)</span>
+<span id="cb4-590"><a href="#cb4-590" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Price by risk-neutral expectation:"</span>, C0_risk_neutral)</span>
+<span id="cb4-591"><a href="#cb4-591" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-592"><a href="#cb4-592" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-593"><a href="#cb4-593" aria-hidden="true" tabindex="-1"></a>The two prices agree because they are two descriptions of the same no-arbitrage principle.</span>
+<span id="cb4-594"><a href="#cb4-594" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-595"><a href="#cb4-595" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.13 Interactive Visualization: Returns and Log Returns</span></span>
+<span id="cb4-596"><a href="#cb4-596" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-597"><a href="#cb4-597" aria-hidden="true" tabindex="-1"></a>The following small example is intentionally simple.  It helps students see how simple returns and log returns differ as price changes become larger.</span>
+<span id="cb4-598"><a href="#cb4-598" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-601"><a href="#cb4-601" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb4-602"><a href="#cb4-602" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ch01-return-comparison</span></span>
+<span id="cb4-603"><a href="#cb4-603" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-604"><a href="#cb4-604" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Simple return and log return as functions of the future price."</span></span>
+<span id="cb4-605"><a href="#cb4-605" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-606"><a href="#cb4-606" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-607"><a href="#cb4-607" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-608"><a href="#cb4-608" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-609"><a href="#cb4-609" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-610"><a href="#cb4-610" aria-hidden="true" tabindex="-1"></a>S0 <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb4-611"><a href="#cb4-611" aria-hidden="true" tabindex="-1"></a>S1 <span class="op">=</span> np.linspace(<span class="dv">50</span>, <span class="dv">160</span>, <span class="dv">200</span>)</span>
+<span id="cb4-612"><a href="#cb4-612" aria-hidden="true" tabindex="-1"></a>simple_return <span class="op">=</span> (S1 <span class="op">-</span> S0) <span class="op">/</span> S0</span>
+<span id="cb4-613"><a href="#cb4-613" aria-hidden="true" tabindex="-1"></a>log_return <span class="op">=</span> np.log(S1 <span class="op">/</span> S0)</span>
+<span id="cb4-614"><a href="#cb4-614" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-615"><a href="#cb4-615" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb4-616"><a href="#cb4-616" aria-hidden="true" tabindex="-1"></a>plt.plot(S1, simple_return, label<span class="op">=</span><span class="st">"simple return"</span>)</span>
+<span id="cb4-617"><a href="#cb4-617" aria-hidden="true" tabindex="-1"></a>plt.plot(S1, log_return, label<span class="op">=</span><span class="st">"log return"</span>)</span>
+<span id="cb4-618"><a href="#cb4-618" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-619"><a href="#cb4-619" aria-hidden="true" tabindex="-1"></a>plt.axvline(S0, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-620"><a href="#cb4-620" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"future price S1"</span>)</span>
+<span id="cb4-621"><a href="#cb4-621" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"return"</span>)</span>
+<span id="cb4-622"><a href="#cb4-622" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Simple return versus log return"</span>)</span>
+<span id="cb4-623"><a href="#cb4-623" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb4-624"><a href="#cb4-624" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb4-625"><a href="#cb4-625" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-626"><a href="#cb4-626" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-627"><a href="#cb4-627" aria-hidden="true" tabindex="-1"></a>For small price changes, the two curves are close.  For larger changes, the difference becomes visible.</span>
+<span id="cb4-628"><a href="#cb4-628" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-629"><a href="#cb4-629" aria-hidden="true" tabindex="-1"></a>::: {.remark}</span>
+<span id="cb4-630"><a href="#cb4-630" aria-hidden="true" tabindex="-1"></a>For the interactive HTML version of this book, this chapter can later include a Plotly slider that changes $S_0$ and shows the curves</span>
+<span id="cb4-631"><a href="#cb4-631" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-632"><a href="#cb4-632" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-633"><a href="#cb4-633" aria-hidden="true" tabindex="-1"></a>R=\frac{S_1-S_0}{S_0}</span>
+<span id="cb4-634"><a href="#cb4-634" aria-hidden="true" tabindex="-1"></a>\qquad \text{and} \qquad</span>
+<span id="cb4-635"><a href="#cb4-635" aria-hidden="true" tabindex="-1"></a>r=\log\frac{S_1}{S_0}.</span>
+<span id="cb4-636"><a href="#cb4-636" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-637"><a href="#cb4-637" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-638"><a href="#cb4-638" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-639"><a href="#cb4-639" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.14 What Makes a Model Mathematical?</span></span>
+<span id="cb4-640"><a href="#cb4-640" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-641"><a href="#cb4-641" aria-hidden="true" tabindex="-1"></a>A financial model is not just a collection of formulas.  A mathematical model should specify:</span>
+<span id="cb4-642"><a href="#cb4-642" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-643"><a href="#cb4-643" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>the time set, such as $<span class="sc">\{</span>0,1,\ldots,T<span class="sc">\}</span>$ or $<span class="co">[</span><span class="ot">0,T</span><span class="co">]</span>$;</span>
+<span id="cb4-644"><a href="#cb4-644" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>the state space $\Omega$;</span>
+<span id="cb4-645"><a href="#cb4-645" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>the information available at each time;</span>
+<span id="cb4-646"><a href="#cb4-646" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>the traded assets and their price processes;</span>
+<span id="cb4-647"><a href="#cb4-647" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>the admissible trading strategies;</span>
+<span id="cb4-648"><a href="#cb4-648" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>the rule for discounting;</span>
+<span id="cb4-649"><a href="#cb4-649" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>the probability measure used for statistical modeling;</span>
+<span id="cb4-650"><a href="#cb4-650" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>the pricing principle, usually no-arbitrage.</span>
+<span id="cb4-651"><a href="#cb4-651" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-652"><a href="#cb4-652" aria-hidden="true" tabindex="-1"></a>Without these components, formulas can be misleading.  For example, the Black--Scholes formula is not just a formula for an option price; it is the result of assumptions about continuous trading, geometric Brownian motion, constant volatility, constant interest rate, no transaction costs, and replication.</span>
+<span id="cb4-653"><a href="#cb4-653" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-654"><a href="#cb4-654" aria-hidden="true" tabindex="-1"></a>The goal of this book is to make these assumptions visible.</span>
+<span id="cb4-655"><a href="#cb4-655" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-656"><a href="#cb4-656" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.15 Common Mistakes</span></span>
+<span id="cb4-657"><a href="#cb4-657" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-658"><a href="#cb4-658" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Confusing payoff and price.**  A payoff occurs in the future and may be random.  A price is known today.</span>
+<span id="cb4-659"><a href="#cb4-659" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Forgetting discounting.**  A dollar tomorrow is not the same as a dollar today when interest rates are nonzero.</span>
+<span id="cb4-660"><a href="#cb4-660" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Using physical probabilities for pricing.**  The expected payoff under $\mathbb P$ is not generally the no-arbitrage price.</span>
+<span id="cb4-661"><a href="#cb4-661" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Ignoring admissible strategies.**  Arbitrage depends on what trading strategies are allowed.</span>
+<span id="cb4-662"><a href="#cb4-662" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Thinking no-arbitrage means no risk.**  No-arbitrage removes free profits; it does not remove uncertainty.</span>
+<span id="cb4-663"><a href="#cb4-663" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Treating models as reality.**  A model is useful when it clarifies structure and gives testable approximations.</span>
+<span id="cb4-664"><a href="#cb4-664" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-665"><a href="#cb4-665" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.16 Exercises</span></span>
+<span id="cb4-666"><a href="#cb4-666" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-667"><a href="#cb4-667" aria-hidden="true" tabindex="-1"></a><span class="fu">### Conceptual exercises</span></span>
+<span id="cb4-668"><a href="#cb4-668" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-669"><a href="#cb4-669" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Explain the difference between a price and a payoff.</span>
+<span id="cb4-670"><a href="#cb4-670" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Explain why discounting is necessary when comparing cash flows at different times.</span>
+<span id="cb4-671"><a href="#cb4-671" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Give an example of a situation where simple returns are more convenient than log returns.</span>
+<span id="cb4-672"><a href="#cb4-672" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Give an example of a situation where log returns are more convenient than simple returns.</span>
+<span id="cb4-673"><a href="#cb4-673" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Explain why an arbitrage opportunity is a mathematical inconsistency in a pricing model.</span>
+<span id="cb4-674"><a href="#cb4-674" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Explain the difference between $\mathbb P$ and $\mathbb Q$.</span>
+<span id="cb4-675"><a href="#cb4-675" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-676"><a href="#cb4-676" aria-hidden="true" tabindex="-1"></a><span class="fu">### Computational exercises</span></span>
+<span id="cb4-677"><a href="#cb4-677" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-678"><a href="#cb4-678" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Suppose $S_0=50$ and $S_1=55$.  Compute the simple return and log return.</span>
+<span id="cb4-679"><a href="#cb4-679" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Suppose a stock moves from $100$ to either $130$ or $90$, and the interest rate is $4\%$.  Compute the risk-neutral probability.</span>
+<span id="cb4-680"><a href="#cb4-680" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>In the model from Exercise 8, price a European call option with strike $K=100$ by replication.</span>
+<span id="cb4-681"><a href="#cb4-681" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span>Verify your answer to Exercise 9 using discounted risk-neutral expectation.</span>
+<span id="cb4-682"><a href="#cb4-682" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-683"><a href="#cb4-683" aria-hidden="true" tabindex="-1"></a><span class="fu">### Linear algebra exercises</span></span>
+<span id="cb4-684"><a href="#cb4-684" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-685"><a href="#cb4-685" aria-hidden="true" tabindex="-1"></a><span class="ss">11. </span>Consider a one-period model with three states and two risky assets.  The payoff matrix is</span>
+<span id="cb4-686"><a href="#cb4-686" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-687"><a href="#cb4-687" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-688"><a href="#cb4-688" aria-hidden="true" tabindex="-1"></a>A=</span>
+<span id="cb4-689"><a href="#cb4-689" aria-hidden="true" tabindex="-1"></a>\begin{pmatrix}</span>
+<span id="cb4-690"><a href="#cb4-690" aria-hidden="true" tabindex="-1"></a>2 &amp; 1<span class="sc">\\</span></span>
+<span id="cb4-691"><a href="#cb4-691" aria-hidden="true" tabindex="-1"></a>1 &amp; 1<span class="sc">\\</span></span>
+<span id="cb4-692"><a href="#cb4-692" aria-hidden="true" tabindex="-1"></a>0 &amp; 1</span>
+<span id="cb4-693"><a href="#cb4-693" aria-hidden="true" tabindex="-1"></a>\end{pmatrix}.</span>
+<span id="cb4-694"><a href="#cb4-694" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-695"><a href="#cb4-695" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-696"><a href="#cb4-696" aria-hidden="true" tabindex="-1"></a>Determine whether the payoff $X=(1,1,1)^\top$ can be replicated.</span>
+<span id="cb4-697"><a href="#cb4-697" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-698"><a href="#cb4-698" aria-hidden="true" tabindex="-1"></a><span class="ss">12. </span>In the same model, determine whether the payoff $Y=(1,0,1)^\top$ can be replicated.</span>
+<span id="cb4-699"><a href="#cb4-699" aria-hidden="true" tabindex="-1"></a><span class="ss">13. </span>Explain the relationship between market completeness and the rank of the payoff matrix.</span>
+<span id="cb4-700"><a href="#cb4-700" aria-hidden="true" tabindex="-1"></a><span class="ss">14. </span>Suppose a payoff matrix has rank less than the number of states.  What does this imply about completeness?</span>
+<span id="cb4-701"><a href="#cb4-701" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-702"><a href="#cb4-702" aria-hidden="true" tabindex="-1"></a><span class="fu">### Proof-based exercises</span></span>
+<span id="cb4-703"><a href="#cb4-703" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-704"><a href="#cb4-704" aria-hidden="true" tabindex="-1"></a><span class="ss">15. </span>Prove that gross returns multiply over time:</span>
+<span id="cb4-705"><a href="#cb4-705" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-706"><a href="#cb4-706" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-707"><a href="#cb4-707" aria-hidden="true" tabindex="-1"></a>\frac{S_T}{S_0}=\prod_{t=1}^T \frac{S_t}{S_{t-1}}.</span>
+<span id="cb4-708"><a href="#cb4-708" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-709"><a href="#cb4-709" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-710"><a href="#cb4-710" aria-hidden="true" tabindex="-1"></a><span class="ss">16. </span>Prove that log returns add over time:</span>
+<span id="cb4-711"><a href="#cb4-711" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-712"><a href="#cb4-712" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-713"><a href="#cb4-713" aria-hidden="true" tabindex="-1"></a>\log\frac{S_T}{S_0}=\sum_{t=1}^T \log\frac{S_t}{S_{t-1}}.</span>
+<span id="cb4-714"><a href="#cb4-714" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-715"><a href="#cb4-715" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-716"><a href="#cb4-716" aria-hidden="true" tabindex="-1"></a><span class="ss">17. </span>In a one-period binomial model, derive the formula</span>
+<span id="cb4-717"><a href="#cb4-717" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-718"><a href="#cb4-718" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-719"><a href="#cb4-719" aria-hidden="true" tabindex="-1"></a>q=\frac{(1+r)-d}{u-d}.</span>
+<span id="cb4-720"><a href="#cb4-720" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-721"><a href="#cb4-721" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-722"><a href="#cb4-722" aria-hidden="true" tabindex="-1"></a><span class="ss">18. </span>Show that the no-arbitrage condition for the binomial stock model is</span>
+<span id="cb4-723"><a href="#cb4-723" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-724"><a href="#cb4-724" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb4-725"><a href="#cb4-725" aria-hidden="true" tabindex="-1"></a>d&lt;1+r<span class="dt">&lt;</span><span class="kw">u.</span></span>
+<span id="cb4-726"><a href="#cb4-726" aria-hidden="true" tabindex="-1"></a><span class="er">$$</span></span>
+<span id="cb4-727"><a href="#cb4-727" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-728"><a href="#cb4-728" aria-hidden="true" tabindex="-1"></a><span class="ot">## </span><span class="er">1.17</span><span class="ot"> Chapter Summary</span></span>
+<span id="cb4-729"><a href="#cb4-729" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-730"><a href="#cb4-730" aria-hidden="true" tabindex="-1"></a><span class="ot">This chapter introduced mathematical finance as the study of uncertain cash flows</span><span class="er">,</span><span class="ot"> prices</span><span class="er">,</span><span class="ot"> portfolios</span><span class="er">,</span><span class="ot"> and information.  The main ideas are:</span></span>
+<span id="cb4-731"><a href="#cb4-731" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-732"><a href="#cb4-732" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> prices today are different from future payoffs</span><span class="er">;</span></span>
+<span id="cb4-733"><a href="#cb4-733" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> returns measure relative changes in price</span><span class="er">;</span></span>
+<span id="cb4-734"><a href="#cb4-734" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> discounting converts future cash flows into present value</span><span class="er">;</span></span>
+<span id="cb4-735"><a href="#cb4-735" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> portfolios create linear combinations of payoff vectors</span><span class="er">;</span></span>
+<span id="cb4-736"><a href="#cb4-736" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> arbitrage is a free-lunch trading strategy and should be excluded from a pricing model</span><span class="er">;</span></span>
+<span id="cb4-737"><a href="#cb4-737" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> one-period pricing can be understood through replication</span><span class="er">,</span><span class="ot"> state prices</span><span class="er">,</span><span class="ot"> and risk-neutral probabilities</span><span class="er">;</span></span>
+<span id="cb4-738"><a href="#cb4-738" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> the physical probability measure </span><span class="er">$\</span><span class="ot">mathbb P</span><span class="er">$</span><span class="ot"> describes statistical behavior</span><span class="er">,</span><span class="ot"> while the pricing measure </span><span class="er">$\</span><span class="ot">mathbb Q</span><span class="er">$</span><span class="ot"> supports no-arbitrage valuation</span><span class="er">;</span></span>
+<span id="cb4-739"><a href="#cb4-739" aria-hidden="true" tabindex="-1"></a><span class="er">-</span><span class="ot"> market completeness is a linear algebra condition.</span></span>
+<span id="cb4-740"><a href="#cb4-740" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-741"><a href="#cb4-741" aria-hidden="true" tabindex="-1"></a><span class="ot">The next chapter studies discounting</span><span class="er">,</span><span class="ot"> compounding</span><span class="er">,</span><span class="ot"> present value</span><span class="er">,</span><span class="ot"> future value</span><span class="er">,</span><span class="ot"> and bond prices in greater detail.</span></span>
+<span id="cb4-742"><a href="#cb4-742" aria-hidden="true" tabindex="-1"></a><span class="ot"> </span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Mathematical Finance</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto</p>
+</div>
+  </div>
+</footer>
+<script>
+// Optional shared demos. Kept inline so chapter pages do not depend on a fragile relative path.
+(function() {
+  function compoundDemo(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el || typeof Plotly === "undefined") return;
+    var years = Array.from({length: 31}, function(_, i) { return i; });
+    var rates = [0.02, 0.05, 0.08];
+    var traces = rates.map(function(r) {
+      return {
+        x: years,
+        y: years.map(function(t) { return Math.pow(1 + r, t); }),
+        mode: "lines",
+        name: "r = " + (100*r).toFixed(0) + "%"
+      };
+    });
+    Plotly.newPlot(el, traces, {
+      title: "Growth of $1 Under Annual Compounding",
+      xaxis: {title: "Years"},
+      yaxis: {title: "Future value"},
+      margin: {l: 55, r: 20, t: 50, b: 50}
+    }, {responsive: true});
+  }
+  function brownianDemo(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el || typeof Plotly === "undefined") return;
+    var n = 250, dt = 1 / n;
+    var x = Array.from({length: n + 1}, function(_, i) { return i * dt; });
+    var traces = [];
+    for (var k = 0; k < 5; k++) {
+      var w = 0, y = [0];
+      for (var i = 1; i <= n; i++) {
+        var z = Math.sqrt(-2 * Math.log(Math.random())) * Math.cos(2 * Math.PI * Math.random());
+        w += Math.sqrt(dt) * z;
+        y.push(w);
+      }
+      traces.push({x: x, y: y, mode: "lines", name: "path " + (k + 1)});
+    }
+    Plotly.newPlot(el, traces, {
+      title: "Sample Brownian Motion Paths",
+      xaxis: {title: "time"},
+      yaxis: {title: "W(t)"},
+      margin: {l: 55, r: 20, t: 50, b: 50}
+    }, {responsive: true});
+  }
+  if (window.mfPlotlyReady) {
+    window.mfPlotlyReady(function() {
+      compoundDemo("mf-compound-demo");
+      brownianDemo("mf-brownian-demo");
+    });
+  }
+})();
+</script>
+
+
+
+
+</body></html>

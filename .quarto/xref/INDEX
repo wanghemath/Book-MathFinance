@@ -1,0 +1,116 @@
+{
+  "index.qmd": {
+    "index.html": "334dab89"
+  },
+  "introduction.qmd": {
+    "introduction.html": "373a54b7"
+  },
+  "roadmap.qmd": {
+    "roadmap.html": "31020a0e"
+  },
+  "chapters/chapter-01-what-is-mathematical-finance.qmd": {
+    "chapter-01-what-is-mathematical-finance.html": "3739e3c6"
+  },
+  "chapters/chapter-02-discounting-and-compounding.qmd": {
+    "chapter-02-discounting-and-compounding.html": "039fab9d"
+  },
+  "chapters/chapter-03-one-period-asset-pricing.qmd": {
+    "chapter-03-one-period-asset-pricing.html": "1c8cac58"
+  },
+  "chapters/chapter-04-binomial-models.qmd": {
+    "chapter-04-binomial-models.html": "31a5a7bd"
+  },
+  "chapters/chapter-05-discrete-martingales.qmd": {
+    "chapter-05-discrete-martingales.html": "df4e1119"
+  },
+  "chapters/chapter-06-fundamental-theorem-discrete.qmd": {
+    "chapter-06-fundamental-theorem-discrete.html": "7e58a95f"
+  },
+  "chapters/chapter-07-random-variables-and-returns.qmd": {
+    "chapter-07-random-variables-and-returns.html": "79435690"
+  },
+  "chapters/chapter-08-conditional-expectation.qmd": {
+    "chapter-08-conditional-expectation.html": "3acd71d2"
+  },
+  "chapters/chapter-09-markov-chains-and-regimes.qmd": {
+    "chapter-09-markov-chains-and-regimes.html": "d7d21240"
+  },
+  "chapters/chapter-10-brownian-motion.qmd": {
+    "chapter-10-brownian-motion.html": "751bb083"
+  },
+  "chapters/chapter-11-stochastic-integration.qmd": {
+    "chapter-11-stochastic-integration.html": "38b7b5a6"
+  },
+  "chapters/chapter-12-ito-formula.qmd": {
+    "chapter-12-ito-formula.html": "9ed57522"
+  },
+  "chapters/chapter-13-stochastic-differential-equations.qmd": {
+    "chapter-13-stochastic-differential-equations.html": "e52fe3bb"
+  },
+  "chapters/chapter-14-geometric-brownian-motion.qmd": {
+    "chapter-14-geometric-brownian-motion.html": "22cfb9be"
+  },
+  "chapters/chapter-15-black-scholes-model.qmd": {
+    "chapter-15-black-scholes-model.html": "8ea8772c"
+  },
+  "chapters/chapter-16-black-scholes-formula.qmd": {
+    "chapter-16-black-scholes-formula.html": "ce150703"
+  },
+  "chapters/chapter-17-change-of-measure.qmd": {
+    "chapter-17-change-of-measure.html": "6996021f"
+  },
+  "chapters/chapter-18-continuous-time-martingale-pricing.qmd": {
+    "chapter-18-continuous-time-martingale-pricing.html": "1a3a43f4"
+  },
+  "chapters/chapter-19-bonds-yield-duration.qmd": {
+    "chapter-19-bonds-yield-duration.html": "2e44afcf"
+  },
+  "chapters/chapter-20-short-rate-models.qmd": {
+    "chapter-20-short-rate-models.html": "5e0e2d61"
+  },
+  "chapters/chapter-21-hjm-framework.qmd": {
+    "chapter-21-hjm-framework.html": "0851db11"
+  },
+  "chapters/chapter-22-american-options.qmd": {
+    "chapter-22-american-options.html": "8ab63c51"
+  },
+  "chapters/chapter-23-exotic-options.qmd": {
+    "chapter-23-exotic-options.html": "937cd726"
+  },
+  "chapters/chapter-24-stochastic-volatility.qmd": {
+    "chapter-24-stochastic-volatility.html": "0827bbc5"
+  },
+  "chapters/chapter-25-jump-models.qmd": {
+    "chapter-25-jump-models.html": "0052a86c"
+  },
+  "chapters/chapter-26-portfolio-theory.qmd": {
+    "chapter-26-portfolio-theory.html": "d9951642"
+  },
+  "chapters/chapter-27-capm.qmd": {
+    "chapter-27-capm.html": "99701309"
+  },
+  "chapters/chapter-28-risk-measures.qmd": {
+    "chapter-28-risk-measures.html": "abeab3e8"
+  },
+  "chapters/chapter-29-credit-risk.qmd": {
+    "chapter-29-credit-risk.html": "347313e1"
+  },
+  "chapters/chapter-30-model-risk-ai-finance.qmd": {
+    "chapter-30-model-risk-ai-finance.html": "c9153c34"
+  },
+  "labs-summary.qmd": {
+    "labs-summary.html": "acc22737"
+  },
+  "interactive-htmls.qmd": {
+    "interactive-htmls.html": "91094505"
+  },
+  "final-projects.qmd": {
+    "final-projects.html": "148bc450"
+  },
+  "python-reference.qmd": {
+    "python-reference.html": "b62ca57f"
+  },
+  "references.qmd": {
+    "references.html": "919dbbbe"
+  }
+}

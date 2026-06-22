@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>34&nbsp; Computer Labs – Mathematical Finance</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./interactive-htmls.html" rel="next">
+<link href="./chapters/chapter-30-model-risk-ai-finance.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-aa873432a3c62897e6c2091c0d30a948.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+// Local Plotly loader. This book is designed to work offline.
+// The candidates cover root pages, chapter pages, and deeper rendered paths.
+(function() {
+  window.mfEnsurePlotly = function() {
+    if (window.Plotly || window.__mfPlotlyLoading) return;
+    window.__mfPlotlyLoading = true;
+    var candidates = [
+      "assets/plotly.min.js",
+      "../assets/plotly.min.js",
+      "../../assets/plotly.min.js",
+      "../../../assets/plotly.min.js"
+    ];
+    var i = 0;
+    function tryNext() {
+      if (window.Plotly) {
+        window.__mfPlotlyLoaded = true;
+        return;
+      }
+      if (i >= candidates.length) {
+        window.__mfPlotlyFailed = true;
+        return;
+      }
+      var script = document.createElement("script");
+      script.src = candidates[i++];
+      script.async = true;
+      script.onload = function() {
+        window.__mfPlotlyLoaded = true;
+      };
+      script.onerror = tryNext;
+      document.head.appendChild(script);
+    }
+    tryNext();
+  };
+  window.mfEnsurePlotly();
+})();
+
+// Robust startup helper for inline Plotly examples.
+// It waits for both the page DOM and Plotly before running a demo.
+window.mfPlotlyReady = function(callback) {
+  function runWhenPlotlyIsReady() {
+    if (window.mfEnsurePlotly) window.mfEnsurePlotly();
+    var tries = 0;
+    function check() {
+      if (typeof Plotly !== "undefined") {
+        callback();
+      } else if (tries < 80) {
+        tries += 1;
+        setTimeout(check, 100);
+      } else {
+        var demos = document.querySelectorAll(".plotly-demo");
+        demos.forEach(function(el) {
+          if (!el.innerHTML.trim()) {
+            el.innerHTML = '<div class="mf-output">Local Plotly did not load. Confirm assets/plotly.min.js was copied to the rendered site.</div>';
+          }
+        });
+      }
+    }
+    check();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runWhenPlotlyIsReady, {once: true});
+  } else {
+    runWhenPlotlyIsReady();
+  }
+};
+</script>
+
+
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./labs-summary.html"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Computer Labs</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Mathematical Finance</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Mathematical Finance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./roadmap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Roadmap</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Financial Markets in Discrete Time</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-01-what-is-mathematical-finance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 1. What Is Mathematical Finance?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-02-discounting-and-compounding.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 2. Time Value of Money and Discounting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-03-one-period-asset-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 3. One-Period Asset Pricing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-04-binomial-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 4. Multi-Period Binomial Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-05-discrete-martingales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 5. Martingales in Discrete Time</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-06-fundamental-theorem-discrete.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 6. Fundamental Theorem of Asset Pricing in Discrete Time</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Probability Tools for Finance</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-07-random-variables-and-returns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 7. Random Variables, Distributions, and Financial Returns</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-08-conditional-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 8. Conditional Expectation and Information</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-09-markov-chains-and-regimes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 9. Markov Chains and Regime Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-10-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 10. Brownian Motion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-11-stochastic-integration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 11. Stochastic Integration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-12-ito-formula.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 12. Itô’s Formula</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Continuous-Time Asset Pricing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-13-stochastic-differential-equations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 13. Stochastic Differential Equations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-14-geometric-brownian-motion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 14. Geometric Brownian Motion</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-15-black-scholes-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 15. Black–Scholes Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-16-black-scholes-formula.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 16. Black–Scholes Formula</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-17-change-of-measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 17. Change of Measure and Girsanov Theorem</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-18-continuous-time-martingale-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 18. Martingale Pricing in Continuous Time</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fixed Income and Interest Rate Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-19-bonds-yield-duration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Chapter 19. Bonds, Yield Curves, and Duration</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-20-short-rate-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Chapter 20. Short-Rate Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-21-hjm-framework.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Chapter 21. Heath–Jarrow–Morton Framework</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Derivatives Beyond Black–Scholes</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-22-american-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Chapter 22. American Options</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-23-exotic-options.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Chapter 23. Exotic Options</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-24-stochastic-volatility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Chapter 24. Stochastic Volatility Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-25-jump-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Chapter 25. Jump Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Portfolio Theory and Risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-26-portfolio-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Chapter 26. Mean–Variance Portfolio Theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-27-capm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Chapter 27. Capital Asset Pricing Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-28-risk-measures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Chapter 28. Value at Risk and Expected Shortfall</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-29-credit-risk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Chapter 29. Credit Risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/chapter-30-model-risk-ai-finance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Chapter 30. Model Risk, Calibration, and Financial AI</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./labs-summary.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Computer Labs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interactive-htmls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Interactive HTML Modules</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./final-projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Final Projects</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Python Reference for Mathematical Finance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">References</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">35</span> Overview</a></li>
+  <li><a href="#how-to-open-a-lab-in-google-colab" id="toc-how-to-open-a-lab-in-google-colab" class="nav-link" data-scroll-target="#how-to-open-a-lab-in-google-colab"><span class="header-section-number">36</span> How to Open a Lab in Google Colab</a></li>
+  <li><a href="#recommended-student-workflow" id="toc-recommended-student-workflow" class="nav-link" data-scroll-target="#recommended-student-workflow"><span class="header-section-number">37</span> Recommended Student Workflow</a></li>
+  <li><a href="#lab-roadmap" id="toc-lab-roadmap" class="nav-link" data-scroll-target="#lab-roadmap"><span class="header-section-number">38</span> Lab Roadmap</a></li>
+  <li><a href="#module-organization" id="toc-module-organization" class="nav-link" data-scroll-target="#module-organization"><span class="header-section-number">39</span> Module Organization</a>
+  <ul class="collapse">
+  <li><a href="#module-i-discrete-time-foundations" id="toc-module-i-discrete-time-foundations" class="nav-link" data-scroll-target="#module-i-discrete-time-foundations"><span class="header-section-number">39.1</span> Module I: Discrete-Time Foundations</a></li>
+  <li><a href="#module-ii-continuous-time-equity-models" id="toc-module-ii-continuous-time-equity-models" class="nav-link" data-scroll-target="#module-ii-continuous-time-equity-models"><span class="header-section-number">39.2</span> Module II: Continuous-Time Equity Models</a></li>
+  <li><a href="#module-iii-numerical-methods-for-derivatives" id="toc-module-iii-numerical-methods-for-derivatives" class="nav-link" data-scroll-target="#module-iii-numerical-methods-for-derivatives"><span class="header-section-number">39.3</span> Module III: Numerical Methods for Derivatives</a></li>
+  <li><a href="#module-iv-stochastic-calculus-and-change-of-measure" id="toc-module-iv-stochastic-calculus-and-change-of-measure" class="nav-link" data-scroll-target="#module-iv-stochastic-calculus-and-change-of-measure"><span class="header-section-number">39.4</span> Module IV: Stochastic Calculus and Change of Measure</a></li>
+  <li><a href="#module-v-fixed-income-and-yield-curves" id="toc-module-v-fixed-income-and-yield-curves" class="nav-link" data-scroll-target="#module-v-fixed-income-and-yield-curves"><span class="header-section-number">39.5</span> Module V: Fixed Income and Yield Curves</a></li>
+  <li><a href="#module-vi-portfolios-risk-and-advanced-models" id="toc-module-vi-portfolios-risk-and-advanced-models" class="nav-link" data-scroll-target="#module-vi-portfolios-risk-and-advanced-models"><span class="header-section-number">39.6</span> Module VI: Portfolios, Risk, and Advanced Models</a></li>
+  </ul></li>
+  <li><a href="#python-environment" id="toc-python-environment" class="nav-link" data-scroll-target="#python-environment"><span class="header-section-number">40</span> Python Environment</a></li>
+  <li><a href="#suggested-use-in-a-course" id="toc-suggested-use-in-a-course" class="nav-link" data-scroll-target="#suggested-use-in-a-course"><span class="header-section-number">41</span> Suggested Use in a Course</a></li>
+  <li><a href="#student-deliverables" id="toc-student-deliverables" class="nav-link" data-scroll-target="#student-deliverables"><span class="header-section-number">42</span> Student Deliverables</a></li>
+  <li><a href="#instructor-notes" id="toc-instructor-notes" class="nav-link" data-scroll-target="#instructor-notes"><span class="header-section-number">43</span> Instructor Notes</a></li>
+  <li><a href="#recommended-repository-structure" id="toc-recommended-repository-structure" class="nav-link" data-scroll-target="#recommended-repository-structure"><span class="header-section-number">44</span> Recommended Repository Structure</a></li>
+  <li><a href="#final-advice-for-students" id="toc-final-advice-for-students" class="nav-link" data-scroll-target="#final-advice-for-students"><span class="header-section-number">45</span> Final Advice for Students</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Computer Labs</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Mathematical Finance with Python and Google Colab</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level1" data-number="35">
+<h1 data-number="35"><span class="header-section-number">35</span> Overview</h1>
+<p>The computer labs are an essential part of <strong>Mathematical Finance</strong>.<br>
+They are designed for independent study and can be opened directly in <strong>Google Colab</strong> from the GitHub repository:</p>
+<p><a href="https://github.com/wanghemath/Book-MathFinance" class="uri">https://github.com/wanghemath/Book-MathFinance</a></p>
+<p>Each lab combines four ingredients:</p>
+<ol type="1">
+<li><strong>Mathematical background</strong> before programming.</li>
+<li><strong>Guided Python implementation</strong> using standard scientific Python tools.</li>
+<li><strong>Financial interpretation</strong> of the numerical results.</li>
+<li><strong>Exercises and experiments</strong> for student practice.</li>
+</ol>
+<p>The labs are not only coding assignments. They are computational companions to the mathematical theory of pricing, hedging, calibration, fixed income, portfolios, and risk management.</p>
+</section>
+<section id="how-to-open-a-lab-in-google-colab" class="level1" data-number="36">
+<h1 data-number="36"><span class="header-section-number">36</span> How to Open a Lab in Google Colab</h1>
+<p>Every notebook is stored under the <code>labs/</code> folder of the GitHub repository. To open a lab, click its <strong>Open in Colab</strong> link.</p>
+<p>The general link pattern is:</p>
+<pre class="text"><code>https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-file-name.ipynb</code></pre>
+<p>For example, Lab 1 opens at:</p>
+<p><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-01-foundations-returns-no-arbitrage.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid"></a></p>
+<p>Students may run the notebooks directly in Colab without installing Python locally.</p>
+</section>
+<section id="recommended-student-workflow" class="level1" data-number="37">
+<h1 data-number="37"><span class="header-section-number">37</span> Recommended Student Workflow</h1>
+<p>For each lab, students should follow this order:</p>
+<ol type="1">
+<li>Read the background sections carefully.</li>
+<li>Run the setup cell.</li>
+<li>Run each code cell one at a time.</li>
+<li>Modify parameters and observe how the output changes.</li>
+<li>Answer the checkpoint questions.</li>
+<li>Complete the exercises at the end.</li>
+<li>Save a personal copy of the notebook to Google Drive.</li>
+</ol>
+<p>A good habit is to keep notes on three questions:</p>
+<ul>
+<li>What mathematical object is being simulated or computed?</li>
+<li>What financial concept does the output represent?</li>
+<li>Which assumptions are built into the model?</li>
+</ul>
+</section>
+<section id="lab-roadmap" class="level1" data-number="38">
+<h1 data-number="38"><span class="header-section-number">38</span> Lab Roadmap</h1>
+<p>The following 18 labs form a complete computational sequence for the book.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Lab</th>
+<th>Topic</th>
+<th>Main Concepts</th>
+<th>Notebook</th>
+<th>Open in Colab</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Prices, Returns, Compounding, and One-Period No-Arbitrage</td>
+<td>Simple returns, log returns, portfolios, one-period arbitrage, replication</td>
+<td><code>lab-01-foundations-returns-no-arbitrage.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-01-foundations-returns-no-arbitrage.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Multi-Period Binomial Trees and Risk-Neutral Pricing</td>
+<td>Binomial trees, backward induction, risk-neutral probabilities, American exercise</td>
+<td><code>lab-02-binomial-trees-risk-neutral-pricing.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-02-binomial-trees-risk-neutral-pricing.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Brownian Motion, GBM, and Monte Carlo Pricing</td>
+<td>Brownian motion, GBM, quadratic variation, Monte Carlo option pricing</td>
+<td><code>lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Black–Scholes Formula, Greeks, and Delta Hedging</td>
+<td>Black–Scholes formula, Greeks, finite-difference checks, dynamic Delta hedging</td>
+<td><code>lab-04-black-scholes-formula-greeks-delta-hedging.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-04-black-scholes-formula-greeks-delta-hedging.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Implied Volatility and the Volatility Smile</td>
+<td>Implied volatility, bisection, smile, skew, no-arbitrage checks</td>
+<td><code>lab-05-implied-volatility-volatility-smile.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-05-implied-volatility-volatility-smile.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Monte Carlo Variance Reduction</td>
+<td>Antithetic variables, control variates, stratification, importance sampling</td>
+<td><code>lab-06-monte-carlo-variance-reduction.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-06-monte-carlo-variance-reduction.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Exotic Options: Asian, Barrier, and Lookback Options</td>
+<td>Path dependence, Asian options, barrier options, lookback options</td>
+<td><code>lab-07-exotic-options-asian-barrier-lookback.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-07-exotic-options-asian-barrier-lookback.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Finite Difference Methods for the Black–Scholes PDE</td>
+<td>Explicit, implicit, Crank–Nicolson schemes, stability, convergence</td>
+<td><code>lab-08-finite-difference-black-scholes-pde.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-08-finite-difference-black-scholes-pde.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Stochastic Calculus by Simulation: Ito Integrals and Ito Formula</td>
+<td>Ito sums, quadratic variation, Ito formula, exponential martingales</td>
+<td><code>lab-09-stochastic-calculus-ito-integral-ito-formula.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-09-stochastic-calculus-ito-integral-ito-formula.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Martingales, Change of Measure, and Girsanov Simulation</td>
+<td>Risk-neutral measure, density process, Girsanov theorem, reweighting</td>
+<td><code>lab-10-martingales-change-of-measure-girsanov.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-10-martingales-change-of-measure-girsanov.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Interest Rates, Bonds, Duration, Convexity, and Yield Curves</td>
+<td>Discount factors, bond pricing, duration, convexity, bootstrapping</td>
+<td><code>lab-11-interest-rates-bonds-duration-convexity.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-11-interest-rates-bonds-duration-convexity.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Short-Rate Models: Vasicek and CIR</td>
+<td>Short rates, affine bond pricing, Vasicek, CIR, calibration</td>
+<td><code>lab-12-short-rate-models-vasicek-cir.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-12-short-rate-models-vasicek-cir.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>HJM and Yield-Curve Simulation</td>
+<td>Forward rates, HJM drift restriction, curve simulation, caplets</td>
+<td><code>lab-13-hjm-yield-curve-simulation.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-13-hjm-yield-curve-simulation.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>Portfolio Optimization: Mean-Variance Theory and Constraints</td>
+<td>Efficient frontier, tangency portfolio, constraints, estimation risk</td>
+<td><code>lab-14-portfolio-optimization-mean-variance-constraints.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-14-portfolio-optimization-mean-variance-constraints.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td>CAPM, Factor Models, and Risk Decomposition</td>
+<td>CAPM, beta, alpha, factor exposures, tracking error</td>
+<td><code>lab-15-capm-factor-models-risk-decomposition.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-15-capm-factor-models-risk-decomposition.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td>Value at Risk, Expected Shortfall, and Risk Backtesting</td>
+<td>Historical VaR, normal VaR, Expected Shortfall, EWMA, Kupiec test</td>
+<td><code>lab-16-value-at-risk-expected-shortfall-backtesting.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-16-value-at-risk-expected-shortfall-backtesting.ipynb">Open</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td>Stochastic Volatility: The Heston Model</td>
+<td>Heston simulation, correlated Brownian motion, Fourier pricing, smile calibration</td>
+<td><code>lab-17-stochastic-volatility-heston-model.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-17-stochastic-volatility-heston-model.ipynb">Open</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td>Integrated Pricing, Hedging, Calibration, and Risk</td>
+<td>Volatility surface, smile-consistent pricing, Delta hedging, VaR and ES</td>
+<td><code>lab-18-integrated-pricing-hedging-calibration-risk.ipynb</code></td>
+<td><a href="https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-18-integrated-pricing-hedging-calibration-risk.ipynb">Open</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="module-organization" class="level1" data-number="39">
+<h1 data-number="39"><span class="header-section-number">39</span> Module Organization</h1>
+<p>The labs can be grouped into six major modules.</p>
+<section id="module-i-discrete-time-foundations" class="level2" data-number="39.1">
+<h2 data-number="39.1" class="anchored" data-anchor-id="module-i-discrete-time-foundations"><span class="header-section-number">39.1</span> Module I: Discrete-Time Foundations</h2>
+<ul>
+<li>Lab 1: Prices, returns, compounding, and one-period no-arbitrage.</li>
+<li>Lab 2: Multi-period binomial trees and risk-neutral pricing.</li>
+</ul>
+<p>This module introduces the principle that derivative prices are determined by <strong>replication</strong> and <strong>absence of arbitrage</strong>, not by subjective forecasts alone.</p>
+</section>
+<section id="module-ii-continuous-time-equity-models" class="level2" data-number="39.2">
+<h2 data-number="39.2" class="anchored" data-anchor-id="module-ii-continuous-time-equity-models"><span class="header-section-number">39.2</span> Module II: Continuous-Time Equity Models</h2>
+<ul>
+<li>Lab 3: Brownian motion, GBM, and Monte Carlo pricing.</li>
+<li>Lab 4: Black–Scholes formula, Greeks, and Delta hedging.</li>
+<li>Lab 5: Implied volatility and the volatility smile.</li>
+</ul>
+<p>This module moves from random walks to continuous-time diffusion models and introduces the main computational language of option pricing.</p>
+</section>
+<section id="module-iii-numerical-methods-for-derivatives" class="level2" data-number="39.3">
+<h2 data-number="39.3" class="anchored" data-anchor-id="module-iii-numerical-methods-for-derivatives"><span class="header-section-number">39.3</span> Module III: Numerical Methods for Derivatives</h2>
+<ul>
+<li>Lab 6: Monte Carlo variance reduction.</li>
+<li>Lab 7: Exotic options.</li>
+<li>Lab 8: Finite-difference methods for the Black–Scholes PDE.</li>
+</ul>
+<p>This module studies how to price claims when closed-form formulas are unavailable.</p>
+</section>
+<section id="module-iv-stochastic-calculus-and-change-of-measure" class="level2" data-number="39.4">
+<h2 data-number="39.4" class="anchored" data-anchor-id="module-iv-stochastic-calculus-and-change-of-measure"><span class="header-section-number">39.4</span> Module IV: Stochastic Calculus and Change of Measure</h2>
+<ul>
+<li>Lab 9: Ito integrals and Ito formula.</li>
+<li>Lab 10: Martingales, change of measure, and Girsanov simulation.</li>
+</ul>
+<p>This module gives students computational intuition for the mathematical foundation of continuous-time finance.</p>
+</section>
+<section id="module-v-fixed-income-and-yield-curves" class="level2" data-number="39.5">
+<h2 data-number="39.5" class="anchored" data-anchor-id="module-v-fixed-income-and-yield-curves"><span class="header-section-number">39.5</span> Module V: Fixed Income and Yield Curves</h2>
+<ul>
+<li>Lab 11: Interest rates, bonds, duration, convexity, and yield curves.</li>
+<li>Lab 12: Short-rate models: Vasicek and CIR.</li>
+<li>Lab 13: HJM and yield-curve simulation.</li>
+</ul>
+<p>This module introduces bond markets, term-structure models, and the modeling of interest-rate curves.</p>
+</section>
+<section id="module-vi-portfolios-risk-and-advanced-models" class="level2" data-number="39.6">
+<h2 data-number="39.6" class="anchored" data-anchor-id="module-vi-portfolios-risk-and-advanced-models"><span class="header-section-number">39.6</span> Module VI: Portfolios, Risk, and Advanced Models</h2>
+<ul>
+<li>Lab 14: Portfolio optimization.</li>
+<li>Lab 15: CAPM, factor models, and risk decomposition.</li>
+<li>Lab 16: VaR, Expected Shortfall, and risk backtesting.</li>
+<li>Lab 17: Heston stochastic volatility.</li>
+<li>Lab 18: Integrated pricing, hedging, calibration, and risk.</li>
+</ul>
+<p>This final module connects pricing models with portfolio construction, model calibration, and risk management.</p>
+</section>
+</section>
+<section id="python-environment" class="level1" data-number="40">
+<h1 data-number="40"><span class="header-section-number">40</span> Python Environment</h1>
+<p>The notebooks are designed to run in Google Colab with standard packages:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize, brentq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Some labs may use additional routines from <code>scipy.linalg</code>, <code>scipy.special</code>, or <code>scipy.integrate</code>, but no specialized finance package is required.</p>
+</section>
+<section id="suggested-use-in-a-course" class="level1" data-number="41">
+<h1 data-number="41"><span class="header-section-number">41</span> Suggested Use in a Course</h1>
+<p>A 14-week course can use the labs as follows.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Week</th>
+<th>Suggested Labs</th>
+<th>Theme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Lab 1</td>
+<td>Returns and no-arbitrage</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Lab 2</td>
+<td>Binomial pricing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Lab 3</td>
+<td>Brownian motion and GBM</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>Lab 4</td>
+<td>Black–Scholes and hedging</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Lab 5</td>
+<td>Implied volatility</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Labs 6–7</td>
+<td>Monte Carlo and exotic options</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Lab 8</td>
+<td>PDE methods</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Labs 9–10</td>
+<td>Stochastic calculus and martingales</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Lab 11</td>
+<td>Bonds and duration</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>Labs 12–13</td>
+<td>Term-structure models</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Lab 14</td>
+<td>Portfolio optimization</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Lab 15</td>
+<td>Factor models</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>Labs 16–17</td>
+<td>Risk and stochastic volatility</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>Lab 18</td>
+<td>Integrated final lab</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="student-deliverables" class="level1" data-number="42">
+<h1 data-number="42"><span class="header-section-number">42</span> Student Deliverables</h1>
+<p>For a typical lab submission, students may be asked to submit:</p>
+<ol type="1">
+<li>A completed notebook with all code cells executed.</li>
+<li>Written answers to checkpoint questions.</li>
+<li>At least one parameter experiment beyond the guided example.</li>
+<li>A short interpretation of the numerical output.</li>
+<li>A brief discussion of model assumptions and limitations.</li>
+</ol>
+</section>
+<section id="instructor-notes" class="level1" data-number="43">
+<h1 data-number="43"><span class="header-section-number">43</span> Instructor Notes</h1>
+<p>The labs are designed to be modular. An instructor may use them in several ways:</p>
+<ul>
+<li>as weekly homework assignments;</li>
+<li>as in-class computational demonstrations;</li>
+<li>as independent-study materials;</li>
+<li>as preparation for final projects;</li>
+<li>as supplementary material for a mathematically rigorous course.</li>
+</ul>
+<p>Because each lab contains its own background review, students can often work through a lab even if they need to refresh a concept from probability, stochastic processes, numerical analysis, or statistics.</p>
+</section>
+<section id="recommended-repository-structure" class="level1" data-number="44">
+<h1 data-number="44"><span class="header-section-number">44</span> Recommended Repository Structure</h1>
+<p>A clean GitHub structure is:</p>
+<pre class="text"><code>Book-MathFinance/
+├── index.qmd
+├── introduction.qmd
+├── labs-summary.qmd
+├── chapters/
+│   ├── chapter-01-...
+│   ├── chapter-02-...
+│   └── ...
+├── labs/
+│   ├── lab-01-foundations-returns-no-arbitrage.ipynb
+│   ├── lab-02-binomial-trees-risk-neutral-pricing.ipynb
+│   ├── lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb
+│   └── ...
+├── assets/
+│   ├── css/
+│   └── js/
+└── references.bib</code></pre>
+</section>
+<section id="final-advice-for-students" class="level1" data-number="45">
+<h1 data-number="45"><span class="header-section-number">45</span> Final Advice for Students</h1>
+<p>Mathematical finance is best learned by moving between three representations:</p>
+<ul>
+<li><strong>formulas</strong>, such as the Black–Scholes formula or a bond pricing equation;</li>
+<li><strong>algorithms</strong>, such as Monte Carlo simulation or finite-difference methods;</li>
+<li><strong>financial interpretation</strong>, such as hedging error, implied volatility, or risk exposure.</li>
+</ul>
+<p>The goal of these labs is to help students build fluency in all three.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/chapter-30-model-risk-ai-finance.html" class="pagination-link" aria-label="Chapter 30. Model Risk, Calibration, and Financial AI">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Chapter 30. Model Risk, Calibration, and Financial AI</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./interactive-htmls.html" class="pagination-link" aria-label="Interactive HTML Modules">
+        <span class="nav-page-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Interactive HTML Modules</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Computer Labs"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Mathematical Finance with Python and Google Colab"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc-depth: 3</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    number-sections: true</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu"># Overview</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>The computer labs are an essential part of **Mathematical Finance**.  </span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>They are designed for independent study and can be opened directly in **Google Colab** from the GitHub repository:</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="ot">&lt;https://github.com/wanghemath/Book-MathFinance&gt;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>Each lab combines four ingredients:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Mathematical background** before programming.</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Guided Python implementation** using standard scientific Python tools.</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Financial interpretation** of the numerical results.</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Exercises and experiments** for student practice.</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>The labs are not only coding assignments. They are computational companions to the mathematical theory of pricing, hedging, calibration, fixed income, portfolios, and risk management.</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># How to Open a Lab in Google Colab</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>Every notebook is stored under the <span class="in">`labs/`</span> folder of the GitHub repository. To open a lab, click its **Open in Colab** link.</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>The general link pattern is:</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="in">https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-file-name.ipynb</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>For example, Lab 1 opens at:</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="al">![](https://colab.research.google.com/assets/colab-badge.svg)</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-01-foundations-returns-no-arbitrage.ipynb)</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>Students may run the notebooks directly in Colab without installing Python locally.</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="fu"># Recommended Student Workflow</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>For each lab, students should follow this order:</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Read the background sections carefully.</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Run the setup cell.</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Run each code cell one at a time.</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Modify parameters and observe how the output changes.</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Answer the checkpoint questions.</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Complete the exercises at the end.</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Save a personal copy of the notebook to Google Drive.</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>A good habit is to keep notes on three questions:</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What mathematical object is being simulated or computed?</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What financial concept does the output represent?</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Which assumptions are built into the model?</span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a><span class="fu"># Lab Roadmap</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>The following 18 labs form a complete computational sequence for the book.</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Lab <span class="pp">|</span> Topic <span class="pp">|</span> Main Concepts <span class="pp">|</span> Notebook <span class="pp">|</span> Open in Colab <span class="pp">|</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|---|---|</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> Prices, Returns, Compounding, and One-Period No-Arbitrage <span class="pp">|</span> Simple returns, log returns, portfolios, one-period arbitrage, replication <span class="pp">|</span> <span class="in">`lab-01-foundations-returns-no-arbitrage.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-01-foundations-returns-no-arbitrage.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Multi-Period Binomial Trees and Risk-Neutral Pricing <span class="pp">|</span> Binomial trees, backward induction, risk-neutral probabilities, American exercise <span class="pp">|</span> <span class="in">`lab-02-binomial-trees-risk-neutral-pricing.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-02-binomial-trees-risk-neutral-pricing.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Brownian Motion, GBM, and Monte Carlo Pricing <span class="pp">|</span> Brownian motion, GBM, quadratic variation, Monte Carlo option pricing <span class="pp">|</span> <span class="in">`lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Black--Scholes Formula, Greeks, and Delta Hedging <span class="pp">|</span> Black--Scholes formula, Greeks, finite-difference checks, dynamic Delta hedging <span class="pp">|</span> <span class="in">`lab-04-black-scholes-formula-greeks-delta-hedging.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-04-black-scholes-formula-greeks-delta-hedging.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> Implied Volatility and the Volatility Smile <span class="pp">|</span> Implied volatility, bisection, smile, skew, no-arbitrage checks <span class="pp">|</span> <span class="in">`lab-05-implied-volatility-volatility-smile.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-05-implied-volatility-volatility-smile.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> Monte Carlo Variance Reduction <span class="pp">|</span> Antithetic variables, control variates, stratification, importance sampling <span class="pp">|</span> <span class="in">`lab-06-monte-carlo-variance-reduction.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-06-monte-carlo-variance-reduction.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> Exotic Options: Asian, Barrier, and Lookback Options <span class="pp">|</span> Path dependence, Asian options, barrier options, lookback options <span class="pp">|</span> <span class="in">`lab-07-exotic-options-asian-barrier-lookback.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-07-exotic-options-asian-barrier-lookback.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> Finite Difference Methods for the Black--Scholes PDE <span class="pp">|</span> Explicit, implicit, Crank--Nicolson schemes, stability, convergence <span class="pp">|</span> <span class="in">`lab-08-finite-difference-black-scholes-pde.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-08-finite-difference-black-scholes-pde.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 9 <span class="pp">|</span> Stochastic Calculus by Simulation: Ito Integrals and Ito Formula <span class="pp">|</span> Ito sums, quadratic variation, Ito formula, exponential martingales <span class="pp">|</span> <span class="in">`lab-09-stochastic-calculus-ito-integral-ito-formula.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-09-stochastic-calculus-ito-integral-ito-formula.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> Martingales, Change of Measure, and Girsanov Simulation <span class="pp">|</span> Risk-neutral measure, density process, Girsanov theorem, reweighting <span class="pp">|</span> <span class="in">`lab-10-martingales-change-of-measure-girsanov.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-10-martingales-change-of-measure-girsanov.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 11 <span class="pp">|</span> Interest Rates, Bonds, Duration, Convexity, and Yield Curves <span class="pp">|</span> Discount factors, bond pricing, duration, convexity, bootstrapping <span class="pp">|</span> <span class="in">`lab-11-interest-rates-bonds-duration-convexity.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-11-interest-rates-bonds-duration-convexity.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 12 <span class="pp">|</span> Short-Rate Models: Vasicek and CIR <span class="pp">|</span> Short rates, affine bond pricing, Vasicek, CIR, calibration <span class="pp">|</span> <span class="in">`lab-12-short-rate-models-vasicek-cir.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-12-short-rate-models-vasicek-cir.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 13 <span class="pp">|</span> HJM and Yield-Curve Simulation <span class="pp">|</span> Forward rates, HJM drift restriction, curve simulation, caplets <span class="pp">|</span> <span class="in">`lab-13-hjm-yield-curve-simulation.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-13-hjm-yield-curve-simulation.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 14 <span class="pp">|</span> Portfolio Optimization: Mean-Variance Theory and Constraints <span class="pp">|</span> Efficient frontier, tangency portfolio, constraints, estimation risk <span class="pp">|</span> <span class="in">`lab-14-portfolio-optimization-mean-variance-constraints.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-14-portfolio-optimization-mean-variance-constraints.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 15 <span class="pp">|</span> CAPM, Factor Models, and Risk Decomposition <span class="pp">|</span> CAPM, beta, alpha, factor exposures, tracking error <span class="pp">|</span> <span class="in">`lab-15-capm-factor-models-risk-decomposition.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-15-capm-factor-models-risk-decomposition.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 16 <span class="pp">|</span> Value at Risk, Expected Shortfall, and Risk Backtesting <span class="pp">|</span> Historical VaR, normal VaR, Expected Shortfall, EWMA, Kupiec test <span class="pp">|</span> <span class="in">`lab-16-value-at-risk-expected-shortfall-backtesting.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-16-value-at-risk-expected-shortfall-backtesting.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 17 <span class="pp">|</span> Stochastic Volatility: The Heston Model <span class="pp">|</span> Heston simulation, correlated Brownian motion, Fourier pricing, smile calibration <span class="pp">|</span> <span class="in">`lab-17-stochastic-volatility-heston-model.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-17-stochastic-volatility-heston-model.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 18 <span class="pp">|</span> Integrated Pricing, Hedging, Calibration, and Risk <span class="pp">|</span> Volatility surface, smile-consistent pricing, Delta hedging, VaR and ES <span class="pp">|</span> <span class="in">`lab-18-integrated-pricing-hedging-calibration-risk.ipynb`</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">Open</span><span class="co">](https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-18-integrated-pricing-hedging-calibration-risk.ipynb)</span> <span class="pp">|</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="fu"># Module Organization</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>The labs can be grouped into six major modules.</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module I: Discrete-Time Foundations</span></span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 1: Prices, returns, compounding, and one-period no-arbitrage.</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 2: Multi-period binomial trees and risk-neutral pricing.</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>This module introduces the principle that derivative prices are determined by **replication** and **absence of arbitrage**, not by subjective forecasts alone.</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module II: Continuous-Time Equity Models</span></span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 3: Brownian motion, GBM, and Monte Carlo pricing.</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 4: Black--Scholes formula, Greeks, and Delta hedging.</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 5: Implied volatility and the volatility smile.</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>This module moves from random walks to continuous-time diffusion models and introduces the main computational language of option pricing.</span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module III: Numerical Methods for Derivatives</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 6: Monte Carlo variance reduction.</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 7: Exotic options.</span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 8: Finite-difference methods for the Black--Scholes PDE.</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>This module studies how to price claims when closed-form formulas are unavailable.</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module IV: Stochastic Calculus and Change of Measure</span></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 9: Ito integrals and Ito formula.</span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 10: Martingales, change of measure, and Girsanov simulation.</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>This module gives students computational intuition for the mathematical foundation of continuous-time finance.</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module V: Fixed Income and Yield Curves</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 11: Interest rates, bonds, duration, convexity, and yield curves.</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 12: Short-rate models: Vasicek and CIR.</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 13: HJM and yield-curve simulation.</span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>This module introduces bond markets, term-structure models, and the modeling of interest-rate curves.</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a><span class="fu">## Module VI: Portfolios, Risk, and Advanced Models</span></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 14: Portfolio optimization.</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 15: CAPM, factor models, and risk decomposition.</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 16: VaR, Expected Shortfall, and risk backtesting.</span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 17: Heston stochastic volatility.</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lab 18: Integrated pricing, hedging, calibration, and risk.</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>This final module connects pricing models with portfolio construction, model calibration, and risk management.</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a><span class="fu"># Python Environment</span></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>The notebooks are designed to run in Google Colab with standard packages:</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize, brentq</span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>Some labs may use additional routines from <span class="in">`scipy.linalg`</span>, <span class="in">`scipy.special`</span>, or <span class="in">`scipy.integrate`</span>, but no specialized finance package is required.</span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a><span class="fu"># Suggested Use in a Course</span></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a>A 14-week course can use the labs as follows.</span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Week <span class="pp">|</span> Suggested Labs <span class="pp">|</span> Theme <span class="pp">|</span></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|---:|---|---|</span></span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> Lab 1 <span class="pp">|</span> Returns and no-arbitrage <span class="pp">|</span></span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> Lab 2 <span class="pp">|</span> Binomial pricing <span class="pp">|</span></span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> Lab 3 <span class="pp">|</span> Brownian motion and GBM <span class="pp">|</span></span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> Lab 4 <span class="pp">|</span> Black--Scholes and hedging <span class="pp">|</span></span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> Lab 5 <span class="pp">|</span> Implied volatility <span class="pp">|</span></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> Labs 6--7 <span class="pp">|</span> Monte Carlo and exotic options <span class="pp">|</span></span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> Lab 8 <span class="pp">|</span> PDE methods <span class="pp">|</span></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 8 <span class="pp">|</span> Labs 9--10 <span class="pp">|</span> Stochastic calculus and martingales <span class="pp">|</span></span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 9 <span class="pp">|</span> Lab 11 <span class="pp">|</span> Bonds and duration <span class="pp">|</span></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10 <span class="pp">|</span> Labs 12--13 <span class="pp">|</span> Term-structure models <span class="pp">|</span></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 11 <span class="pp">|</span> Lab 14 <span class="pp">|</span> Portfolio optimization <span class="pp">|</span></span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 12 <span class="pp">|</span> Lab 15 <span class="pp">|</span> Factor models <span class="pp">|</span></span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 13 <span class="pp">|</span> Labs 16--17 <span class="pp">|</span> Risk and stochastic volatility <span class="pp">|</span></span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 14 <span class="pp">|</span> Lab 18 <span class="pp">|</span> Integrated final lab <span class="pp">|</span></span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a><span class="fu"># Student Deliverables</span></span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a>For a typical lab submission, students may be asked to submit:</span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>A completed notebook with all code cells executed.</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Written answers to checkpoint questions.</span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>At least one parameter experiment beyond the guided example.</span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>A short interpretation of the numerical output.</span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>A brief discussion of model assumptions and limitations.</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a><span class="fu"># Instructor Notes</span></span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a>The labs are designed to be modular. An instructor may use them in several ways:</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>as weekly homework assignments;</span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>as in-class computational demonstrations;</span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>as independent-study materials;</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>as preparation for final projects;</span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>as supplementary material for a mathematically rigorous course.</span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>Because each lab contains its own background review, students can often work through a lab even if they need to refresh a concept from probability, stochastic processes, numerical analysis, or statistics.</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a><span class="fu"># Recommended Repository Structure</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>A clean GitHub structure is:</span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a><span class="in">```text</span></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a><span class="in">Book-MathFinance/</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a><span class="in">├── index.qmd</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a><span class="in">├── introduction.qmd</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a><span class="in">├── labs-summary.qmd</span></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a><span class="in">├── chapters/</span></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── chapter-01-...</span></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── chapter-02-...</span></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── ...</span></span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a><span class="in">├── labs/</span></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── lab-01-foundations-returns-no-arbitrage.ipynb</span></span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── lab-02-binomial-trees-risk-neutral-pricing.ipynb</span></span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── lab-03-brownian-motion-geometric-brownian-motion-monte-carlo.ipynb</span></span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── ...</span></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a><span class="in">├── assets/</span></span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a><span class="in">│   ├── css/</span></span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a><span class="in">│   └── js/</span></span>
+<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="in">└── references.bib</span></span>
+<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a><span class="fu"># Final Advice for Students</span></span>
+<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a>Mathematical finance is best learned by moving between three representations:</span>
+<span id="cb4-226"><a href="#cb4-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-227"><a href="#cb4-227" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**formulas**, such as the Black--Scholes formula or a bond pricing equation;</span>
+<span id="cb4-228"><a href="#cb4-228" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**algorithms**, such as Monte Carlo simulation or finite-difference methods;</span>
+<span id="cb4-229"><a href="#cb4-229" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**financial interpretation**, such as hedging error, implied volatility, or risk exposure.</span>
+<span id="cb4-230"><a href="#cb4-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-231"><a href="#cb4-231" aria-hidden="true" tabindex="-1"></a>The goal of these labs is to help students build fluency in all three.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Mathematical Finance</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto</p>
+</div>
+  </div>
+</footer>
+<script>
+// Optional shared demos. Kept inline so chapter pages do not depend on a fragile relative path.
+(function() {
+  function compoundDemo(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el || typeof Plotly === "undefined") return;
+    var years = Array.from({length: 31}, function(_, i) { return i; });
+    var rates = [0.02, 0.05, 0.08];
+    var traces = rates.map(function(r) {
+      return {
+        x: years,
+        y: years.map(function(t) { return Math.pow(1 + r, t); }),
+        mode: "lines",
+        name: "r = " + (100*r).toFixed(0) + "%"
+      };
+    });
+    Plotly.newPlot(el, traces, {
+      title: "Growth of $1 Under Annual Compounding",
+      xaxis: {title: "Years"},
+      yaxis: {title: "Future value"},
+      margin: {l: 55, r: 20, t: 50, b: 50}
+    }, {responsive: true});
+  }
+  function brownianDemo(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el || typeof Plotly === "undefined") return;
+    var n = 250, dt = 1 / n;
+    var x = Array.from({length: n + 1}, function(_, i) { return i * dt; });
+    var traces = [];
+    for (var k = 0; k < 5; k++) {
+      var w = 0, y = [0];
+      for (var i = 1; i <= n; i++) {
+        var z = Math.sqrt(-2 * Math.log(Math.random())) * Math.cos(2 * Math.PI * Math.random());
+        w += Math.sqrt(dt) * z;
+        y.push(w);
+      }
+      traces.push({x: x, y: y, mode: "lines", name: "path " + (k + 1)});
+    }
+    Plotly.newPlot(el, traces, {
+      title: "Sample Brownian Motion Paths",
+      xaxis: {title: "time"},
+      yaxis: {title: "W(t)"},
+      margin: {l: 55, r: 20, t: 50, b: 50}
+    }, {responsive: true});
+  }
+  if (window.mfPlotlyReady) {
+    window.mfPlotlyReady(function() {
+      compoundDemo("mf-compound-demo");
+      brownianDemo("mf-brownian-demo");
+    });
+  }
+})();
+</script>
+
+
+
+
+</body></html>

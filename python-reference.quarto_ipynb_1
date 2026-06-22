@@ -1,0 +1,2130 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Python Reference for Mathematical Finance\"\n",
+        "subtitle: \"A Practical Coding Guide for the Computer Labs\"\n",
+        "format:\n",
+        "  html:\n",
+        "    toc: true\n",
+        "    toc-depth: 3\n",
+        "    number-sections: true\n",
+        "    code-fold: false\n",
+        "    code-copy: true\n",
+        "jupyter: python3\n",
+        "---\n",
+        "\n",
+        "# Python Reference for Mathematical Finance\n",
+        "\n",
+        "This page is a practical Python reference for the computer labs in **Mathematical Finance**.\n",
+        "It is not meant to replace a full programming textbook. Instead, it collects the tools, patterns,\n",
+        "and numerical ideas that appear repeatedly in the labs.\n",
+        "\n",
+        "The book repository is:\n",
+        "\n",
+        "<https://github.com/wanghemath/Book-MathFinance>\n",
+        "\n",
+        "The labs are designed to open directly in Google Colab. A typical lab link has the form\n",
+        "\n",
+        "```text\n",
+        "https://colab.research.google.com/github/wanghemath/Book-MathFinance/blob/main/labs/lab-01-foundations-returns-no-arbitrage.ipynb\n",
+        "```\n",
+        "\n",
+        "## Main Python packages\n",
+        "\n",
+        "Most labs use only standard scientific Python packages available in Google Colab:"
+      ],
+      "id": "dd59e271"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "from math import exp, log, sqrt\n",
+        "from scipy.stats import norm\n",
+        "from scipy.optimize import brentq, minimize"
+      ],
+      "id": "7bf7ef8d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The main packages are:\n",
+        "\n",
+        "| Package | Main use in this book |\n",
+        "|---|---|\n",
+        "| `numpy` | arrays, vectorized simulation, linear algebra, random numbers |\n",
+        "| `pandas` | return tables, time series, data summaries |\n",
+        "| `matplotlib` | plots for prices, payoffs, distributions, yield curves, risk forecasts |\n",
+        "| `scipy.stats` | normal distribution, random variables, probability functions |\n",
+        "| `scipy.optimize` | root finding, implied volatility, calibration, portfolio optimization |\n",
+        "\n",
+        "## Colab workflow\n",
+        "\n",
+        "Each lab is intended to be self-contained. A good student workflow is:\n",
+        "\n",
+        "1. Open the notebook in Google Colab.\n",
+        "2. Run cells from top to bottom.\n",
+        "3. Read the mathematical background before running the code.\n",
+        "4. Change parameters and rerun important cells.\n",
+        "5. Complete the checkpoint questions and exercises.\n",
+        "6. Save a personal copy in Google Drive or download the completed notebook.\n",
+        "\n",
+        "In Colab, if a package is missing, install it with:"
+      ],
+      "id": "201ad62f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# Example only. Most labs do not require additional installation.\n",
+        "# !pip install yfinance"
+      ],
+      "id": "e01215ab",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For the core labs, external data downloads are avoided whenever possible. Synthetic data are used so that the notebooks remain stable and reproducible.\n",
+        "\n",
+        "# NumPy Basics\n",
+        "\n",
+        "## Arrays\n",
+        "\n",
+        "A NumPy array stores numerical data efficiently."
+      ],
+      "id": "f5527f89"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "prices = np.array([100, 101.5, 99.8, 103.2, 104.0])\n",
+        "prices"
+      ],
+      "id": "bf7296a0",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Basic operations are vectorized:"
+      ],
+      "id": "84322e53"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "prices + 1"
+      ],
+      "id": "7b50e574",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "prices / prices[0]"
+      ],
+      "id": "4011dd03",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Useful array constructors"
+      ],
+      "id": "bcbe592a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.zeros(5)"
+      ],
+      "id": "a6d30a80",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.ones(5)"
+      ],
+      "id": "e840c767",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.linspace(0, 1, 6)"
+      ],
+      "id": "957d886f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.arange(0, 10, 2)"
+      ],
+      "id": "e01d40ce",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Vectorization\n",
+        "\n",
+        "Vectorization means applying operations to entire arrays instead of writing loops.\n",
+        "For example, simple returns are\n",
+        "\n",
+        "$$\n",
+        "R_t = \\frac{S_t-S_{t-1}}{S_{t-1}}.\n",
+        "$$"
+      ],
+      "id": "41ee5b2e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "simple_returns = prices[1:] / prices[:-1] - 1\n",
+        "simple_returns"
+      ],
+      "id": "780ed511",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Log returns are\n",
+        "\n",
+        "$$\n",
+        "r_t = \\log\\left(\\frac{S_t}{S_{t-1}}\\right).\n",
+        "$$"
+      ],
+      "id": "a0355bb6"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "log_returns = np.diff(np.log(prices))\n",
+        "log_returns"
+      ],
+      "id": "8cb2a09f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Summary statistics"
+      ],
+      "id": "8e1f3905"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "returns = np.array([0.01, -0.02, 0.015, 0.005, -0.01])\n",
+        "\n",
+        "mean_return = returns.mean()\n",
+        "volatility = returns.std(ddof=1)\n",
+        "\n",
+        "mean_return, volatility"
+      ],
+      "id": "1b842cfd",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The argument `ddof=1` gives the sample standard deviation.\n",
+        "\n",
+        "# Random Numbers and Reproducibility\n",
+        "\n",
+        "For simulations, use NumPy's random number generator:"
+      ],
+      "id": "7510c63e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng = np.random.default_rng(2026)"
+      ],
+      "id": "5c14f3be",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Using a seed makes the simulation reproducible."
+      ],
+      "id": "c6da2074"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng.normal(loc=0, scale=1, size=5)"
+      ],
+      "id": "630a7350",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Common random draws:"
+      ],
+      "id": "0d8c3aa1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "normal_draws = rng.normal(0, 1, size=10)\n",
+        "uniform_draws = rng.uniform(0, 1, size=10)\n",
+        "choice_draws = rng.choice([\"up\", \"down\"], size=10, p=[0.55, 0.45])\n",
+        "\n",
+        "normal_draws[:3], uniform_draws[:3], choice_draws[:3]"
+      ],
+      "id": "e4d40c8f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# pandas Basics\n",
+        "\n",
+        "`pandas` is useful for organizing financial data in tables."
+      ],
+      "id": "9b7f3cff"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df = pd.DataFrame({\n",
+        "    \"date\": pd.date_range(\"2026-01-01\", periods=5, freq=\"D\"),\n",
+        "    \"price\": [100, 101.5, 99.8, 103.2, 104.0]\n",
+        "})\n",
+        "\n",
+        "df"
+      ],
+      "id": "50dddb9e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Set the date column as the index:"
+      ],
+      "id": "352afea9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df = df.set_index(\"date\")\n",
+        "df"
+      ],
+      "id": "7cf99678",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Compute returns:"
+      ],
+      "id": "1be3139a"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df[\"simple_return\"] = df[\"price\"].pct_change()\n",
+        "df[\"log_return\"] = np.log(df[\"price\"]).diff()\n",
+        "df"
+      ],
+      "id": "072d1a4d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Drop missing values:"
+      ],
+      "id": "19e76c80"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "df_returns = df.dropna()\n",
+        "df_returns"
+      ],
+      "id": "354a34f6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Plotting with matplotlib\n",
+        "\n",
+        "## Line plots"
+      ],
+      "id": "98be42df"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "plt.figure(figsize=(7, 4))\n",
+        "plt.plot(df.index, df[\"price\"], marker=\"o\")\n",
+        "plt.xlabel(\"Date\")\n",
+        "plt.ylabel(\"Price\")\n",
+        "plt.title(\"Synthetic Price Series\")\n",
+        "plt.grid(True, alpha=0.3)\n",
+        "plt.show()"
+      ],
+      "id": "b345a4dc",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Histograms"
+      ],
+      "id": "25e2da6e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng = np.random.default_rng(7)\n",
+        "sample_returns = rng.normal(0.0005, 0.02, size=1000)\n",
+        "\n",
+        "plt.figure(figsize=(7, 4))\n",
+        "plt.hist(sample_returns, bins=40, edgecolor=\"black\", alpha=0.7)\n",
+        "plt.xlabel(\"Daily return\")\n",
+        "plt.ylabel(\"Frequency\")\n",
+        "plt.title(\"Histogram of Synthetic Daily Returns\")\n",
+        "plt.grid(True, alpha=0.3)\n",
+        "plt.show()"
+      ],
+      "id": "2d0b8706",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Multiple lines"
+      ],
+      "id": "c7bc51c2"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "x = np.linspace(0, 1, 100)\n",
+        "y1 = x\n",
+        "y2 = x**2\n",
+        "y3 = np.sqrt(x)\n",
+        "\n",
+        "plt.figure(figsize=(7, 4))\n",
+        "plt.plot(x, y1, label=\"linear\")\n",
+        "plt.plot(x, y2, label=\"quadratic\")\n",
+        "plt.plot(x, y3, label=\"square root\")\n",
+        "plt.xlabel(\"x\")\n",
+        "plt.ylabel(\"value\")\n",
+        "plt.title(\"Example of Multiple Lines\")\n",
+        "plt.legend()\n",
+        "plt.grid(True, alpha=0.3)\n",
+        "plt.show()"
+      ],
+      "id": "b1639b78",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Core Financial Calculations\n",
+        "\n",
+        "## Simple and log returns\n",
+        "\n",
+        "Simple return:\n",
+        "\n",
+        "$$\n",
+        "R_t = \\frac{S_t}{S_{t-1}} - 1.\n",
+        "$$\n",
+        "\n",
+        "Log return:\n",
+        "\n",
+        "$$\n",
+        "r_t = \\log S_t - \\log S_{t-1}.\n",
+        "$$"
+      ],
+      "id": "8a84a060"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def simple_returns_from_prices(prices):\n",
+        "    prices = np.asarray(prices, dtype=float)\n",
+        "    return prices[1:] / prices[:-1] - 1\n",
+        "\n",
+        "\n",
+        "def log_returns_from_prices(prices):\n",
+        "    prices = np.asarray(prices, dtype=float)\n",
+        "    return np.diff(np.log(prices))\n",
+        "\n",
+        "prices = np.array([100, 102, 101, 105])\n",
+        "simple_returns_from_prices(prices), log_returns_from_prices(prices)"
+      ],
+      "id": "9348adc3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Compounding\n",
+        "\n",
+        "If the continuously compounded rate is $r$, then the value of one dollar after time $T$ is\n",
+        "\n",
+        "$$\n",
+        "e^{rT}.\n",
+        "$$\n",
+        "\n",
+        "The discount factor is\n",
+        "\n",
+        "$$\n",
+        "D(0,T)=e^{-rT}.\n",
+        "$$"
+      ],
+      "id": "c11f1e70"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def discount_factor(r, T):\n",
+        "    return np.exp(-r * T)\n",
+        "\n",
+        "\n",
+        "def future_value_continuous(amount, r, T):\n",
+        "    return amount * np.exp(r * T)\n",
+        "\n",
+        "r = 0.05\n",
+        "T = 2\n",
+        "amount = 100\n",
+        "\n",
+        "discount_factor(r, T), future_value_continuous(amount, r, T)"
+      ],
+      "id": "765e813a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Portfolio return\n",
+        "\n",
+        "For weights $w_1,\\ldots,w_d$ and asset returns $R_1,\\ldots,R_d$,\n",
+        "\n",
+        "$$\n",
+        "R_p = \\sum_{i=1}^d w_i R_i.\n",
+        "$$"
+      ],
+      "id": "4709920d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "weights = np.array([0.5, 0.3, 0.2])\n",
+        "asset_returns = np.array([0.01, -0.005, 0.02])\n",
+        "portfolio_return = weights @ asset_returns\n",
+        "portfolio_return"
+      ],
+      "id": "aaf045ca",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Binomial Models\n",
+        "\n",
+        "## One-step binomial price\n",
+        "\n",
+        "In a one-period model,\n",
+        "\n",
+        "$$\n",
+        "S_u = uS_0, \\qquad S_d = dS_0.\n",
+        "$$\n",
+        "\n",
+        "With risk-free growth factor $R=1+r\\Delta t$, the risk-neutral probability is\n",
+        "\n",
+        "$$\n",
+        "q = \\frac{R-d}{u-d}.\n",
+        "$$\n",
+        "\n",
+        "The no-arbitrage condition is\n",
+        "\n",
+        "$$\n",
+        "d < R < u.\n",
+        "$$"
+      ],
+      "id": "8e9037d5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def one_step_binomial_call(S0, K, R, u, d):\n",
+        "    q = (R - d) / (u - d)\n",
+        "    payoff_u = max(u * S0 - K, 0)\n",
+        "    payoff_d = max(d * S0 - K, 0)\n",
+        "    price = (q * payoff_u + (1 - q) * payoff_d) / R\n",
+        "    return price\n",
+        "\n",
+        "one_step_binomial_call(S0=100, K=100, R=1.02, u=1.15, d=0.90)"
+      ],
+      "id": "2e815d5a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Multi-step CRR tree\n",
+        "\n",
+        "For the Cox--Ross--Rubinstein model,\n",
+        "\n",
+        "$$\n",
+        "u = e^{\\sigma \\sqrt{\\Delta t}}, \\qquad d = e^{-\\sigma \\sqrt{\\Delta t}}.\n",
+        "$$"
+      ],
+      "id": "beae9bbe"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def crr_european_option(S0, K, r, sigma, T, N, option_type=\"call\"):\n",
+        "    dt = T / N\n",
+        "    u = np.exp(sigma * np.sqrt(dt))\n",
+        "    d = 1 / u\n",
+        "    R = np.exp(r * dt)\n",
+        "    q = (R - d) / (u - d)\n",
+        "\n",
+        "    j = np.arange(N + 1)\n",
+        "    ST = S0 * (u ** j) * (d ** (N - j))\n",
+        "\n",
+        "    if option_type == \"call\":\n",
+        "        values = np.maximum(ST - K, 0)\n",
+        "    elif option_type == \"put\":\n",
+        "        values = np.maximum(K - ST, 0)\n",
+        "    else:\n",
+        "        raise ValueError(\"option_type must be 'call' or 'put'\")\n",
+        "\n",
+        "    for n in range(N - 1, -1, -1):\n",
+        "        values = (q * values[1:] + (1 - q) * values[:-1]) / R\n",
+        "\n",
+        "    return values[0]\n",
+        "\n",
+        "crr_european_option(100, 100, 0.05, 0.20, 1.0, 100, \"call\")"
+      ],
+      "id": "1efd748c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Black--Scholes Formulas\n",
+        "\n",
+        "Under the risk-neutral Black--Scholes model,\n",
+        "\n",
+        "$$\n",
+        "dS_t = rS_t\\,dt + \\sigma S_t\\,dW_t.\n",
+        "$$\n",
+        "\n",
+        "The European call price is\n",
+        "\n",
+        "$$\n",
+        "C = S_0 N(d_1) - Ke^{-rT}N(d_2),\n",
+        "$$\n",
+        "\n",
+        "where\n",
+        "\n",
+        "$$\n",
+        "d_1 = \\frac{\\log(S_0/K)+(r+\\sigma^2/2)T}{\\sigma\\sqrt{T}},\n",
+        "\\qquad\n",
+        " d_2=d_1-\\sigma\\sqrt{T}.\n",
+        "$$\n",
+        "\n",
+        "The put price is\n",
+        "\n",
+        "$$\n",
+        "P = Ke^{-rT}N(-d_2)-S_0N(-d_1).\n",
+        "$$"
+      ],
+      "id": "94d66050"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def bs_d1_d2(S0, K, r, sigma, T):\n",
+        "    if T <= 0 or sigma <= 0:\n",
+        "        raise ValueError(\"T and sigma must be positive.\")\n",
+        "    d1 = (np.log(S0 / K) + (r + 0.5 * sigma**2) * T) / (sigma * np.sqrt(T))\n",
+        "    d2 = d1 - sigma * np.sqrt(T)\n",
+        "    return d1, d2\n",
+        "\n",
+        "\n",
+        "def bs_call_price(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return S0 * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2)\n",
+        "\n",
+        "\n",
+        "def bs_put_price(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return K * np.exp(-r * T) * norm.cdf(-d2) - S0 * norm.cdf(-d1)\n",
+        "\n",
+        "bs_call_price(100, 100, 0.05, 0.20, 1.0), bs_put_price(100, 100, 0.05, 0.20, 1.0)"
+      ],
+      "id": "69ce65b2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Greeks"
+      ],
+      "id": "b7d7cbf0"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def bs_call_delta(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return norm.cdf(d1)\n",
+        "\n",
+        "\n",
+        "def bs_put_delta(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return norm.cdf(d1) - 1\n",
+        "\n",
+        "\n",
+        "def bs_gamma(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return norm.pdf(d1) / (S0 * sigma * np.sqrt(T))\n",
+        "\n",
+        "\n",
+        "def bs_vega(S0, K, r, sigma, T):\n",
+        "    d1, d2 = bs_d1_d2(S0, K, r, sigma, T)\n",
+        "    return S0 * norm.pdf(d1) * np.sqrt(T)\n",
+        "\n",
+        "S0, K, r, sigma, T = 100, 100, 0.05, 0.20, 1.0\n",
+        "bs_call_delta(S0, K, r, sigma, T), bs_gamma(S0, K, r, sigma, T), bs_vega(S0, K, r, sigma, T)"
+      ],
+      "id": "4fd94689",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Implied Volatility\n",
+        "\n",
+        "Given a market call price $C_{mkt}$, the implied volatility is the value of $\\sigma$ satisfying\n",
+        "\n",
+        "$$\n",
+        "C_{BS}(S_0,K,r,\\sigma,T)=C_{mkt}.\n",
+        "$$"
+      ],
+      "id": "9daccc8b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def implied_vol_call(price, S0, K, r, T, low=1e-6, high=5.0):\n",
+        "    intrinsic_lower = max(S0 - K * np.exp(-r * T), 0)\n",
+        "    upper = S0\n",
+        "\n",
+        "    if price < intrinsic_lower - 1e-10 or price > upper + 1e-10:\n",
+        "        return np.nan\n",
+        "\n",
+        "    def objective(sigma):\n",
+        "        return bs_call_price(S0, K, r, sigma, T) - price\n",
+        "\n",
+        "    try:\n",
+        "        return brentq(objective, low, high)\n",
+        "    except ValueError:\n",
+        "        return np.nan\n",
+        "\n",
+        "true_sigma = 0.25\n",
+        "market_price = bs_call_price(100, 105, 0.03, true_sigma, 1.0)\n",
+        "implied_vol_call(market_price, 100, 105, 0.03, 1.0)"
+      ],
+      "id": "0a3e6f02",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Monte Carlo Simulation\n",
+        "\n",
+        "## Brownian motion\n",
+        "\n",
+        "Brownian increments satisfy\n",
+        "\n",
+        "$$\n",
+        "\\Delta W_i \\sim N(0,\\Delta t).\n",
+        "$$"
+      ],
+      "id": "8767c430"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def simulate_brownian_paths(T=1.0, N=252, M=5, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    dW = rng.normal(0, np.sqrt(dt), size=(M, N))\n",
+        "    W = np.cumsum(dW, axis=1)\n",
+        "    W = np.column_stack([np.zeros(M), W])\n",
+        "    time_grid = np.linspace(0, T, N + 1)\n",
+        "    return time_grid, W\n",
+        "\n",
+        "time_grid, W = simulate_brownian_paths(M=3)\n",
+        "W[:, :5]"
+      ],
+      "id": "449f8da2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Geometric Brownian motion\n",
+        "\n",
+        "The exact solution of\n",
+        "\n",
+        "$$\n",
+        "dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dW_t\n",
+        "$$\n",
+        "\n",
+        "is\n",
+        "\n",
+        "$$\n",
+        "S_t = S_0 \\exp\\left((\\mu-\\sigma^2/2)t + \\sigma W_t\\right).\n",
+        "$$"
+      ],
+      "id": "933df2b3"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def simulate_gbm_paths(S0=100, mu=0.05, sigma=0.20, T=1.0, N=252, M=10000, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    Z = rng.normal(size=(M, N))\n",
+        "    increments = (mu - 0.5 * sigma**2) * dt + sigma * np.sqrt(dt) * Z\n",
+        "    log_paths = np.cumsum(increments, axis=1)\n",
+        "    log_paths = np.column_stack([np.zeros(M), log_paths])\n",
+        "    S = S0 * np.exp(log_paths)\n",
+        "    time_grid = np.linspace(0, T, N + 1)\n",
+        "    return time_grid, S\n",
+        "\n",
+        "time_grid, S_paths = simulate_gbm_paths(M=3, seed=2)\n",
+        "S_paths[:, :5]"
+      ],
+      "id": "3a04ccba",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Monte Carlo option price\n",
+        "\n",
+        "Under the risk-neutral measure,\n",
+        "\n",
+        "$$\n",
+        "V_0 = e^{-rT}E_Q[\\text{payoff}(S_T)].\n",
+        "$$"
+      ],
+      "id": "6a0a1ab7"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def mc_european_call(S0, K, r, sigma, T, M=100000, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    Z = rng.normal(size=M)\n",
+        "    ST = S0 * np.exp((r - 0.5 * sigma**2) * T + sigma * np.sqrt(T) * Z)\n",
+        "    payoff = np.maximum(ST - K, 0)\n",
+        "    discounted = np.exp(-r * T) * payoff\n",
+        "    price = discounted.mean()\n",
+        "    se = discounted.std(ddof=1) / np.sqrt(M)\n",
+        "    return price, se\n",
+        "\n",
+        "price, se = mc_european_call(100, 100, 0.05, 0.20, 1.0)\n",
+        "price, se"
+      ],
+      "id": "9257d1f7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "A 95 percent confidence interval is approximately\n",
+        "\n",
+        "$$\n",
+        "\\hat V \\pm 1.96\\,\\text{SE}.\n",
+        "$$"
+      ],
+      "id": "b6b198b1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "price - 1.96 * se, price + 1.96 * se"
+      ],
+      "id": "bc49bba2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Variance Reduction\n",
+        "\n",
+        "## Antithetic variables\n",
+        "\n",
+        "Use both $Z$ and $-Z$ to reduce simulation noise."
+      ],
+      "id": "a90349ba"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def mc_call_antithetic(S0, K, r, sigma, T, M=100000, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    half = M // 2\n",
+        "    Z = rng.normal(size=half)\n",
+        "    Z_full = np.concatenate([Z, -Z])\n",
+        "    ST = S0 * np.exp((r - 0.5 * sigma**2) * T + sigma * np.sqrt(T) * Z_full)\n",
+        "    payoff = np.maximum(ST - K, 0)\n",
+        "    discounted = np.exp(-r * T) * payoff\n",
+        "    return discounted.mean(), discounted.std(ddof=1) / np.sqrt(len(discounted))\n",
+        "\n",
+        "mc_call_antithetic(100, 100, 0.05, 0.20, 1.0)"
+      ],
+      "id": "037d923f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Control variates\n",
+        "\n",
+        "If $X$ is the payoff to price and $Y$ has known mean $E[Y]$, then\n",
+        "\n",
+        "$$\n",
+        "X^{cv} = X - b(Y-E[Y]).\n",
+        "$$\n",
+        "\n",
+        "The optimal coefficient is approximately\n",
+        "\n",
+        "$$\n",
+        "b^* = \\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{Var}(Y)}.\n",
+        "$$"
+      ],
+      "id": "181ad4ea"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def control_variate_estimator(X, Y, EY):\n",
+        "    cov_xy = np.cov(X, Y, ddof=1)[0, 1]\n",
+        "    var_y = np.var(Y, ddof=1)\n",
+        "    b = cov_xy / var_y\n",
+        "    X_cv = X - b * (Y - EY)\n",
+        "    return X_cv.mean(), X_cv.std(ddof=1) / np.sqrt(len(X_cv)), b"
+      ],
+      "id": "7e179672",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Path-Dependent Options\n",
+        "\n",
+        "## Asian option payoff\n",
+        "\n",
+        "Arithmetic Asian call:\n",
+        "\n",
+        "$$\n",
+        "\\text{payoff}=\\max\\left(\\frac{1}{N}\\sum_{i=1}^N S_{t_i}-K,0\\right).\n",
+        "$$"
+      ],
+      "id": "ffe09d6d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def asian_call_payoff(S_paths, K):\n",
+        "    average_price = S_paths[:, 1:].mean(axis=1)\n",
+        "    return np.maximum(average_price - K, 0)\n",
+        "\n",
+        "_, S_paths = simulate_gbm_paths(S0=100, mu=0.05, sigma=0.20, T=1.0, N=252, M=10000, seed=3)\n",
+        "payoff = asian_call_payoff(S_paths, K=100)\n",
+        "np.exp(-0.05) * payoff.mean()"
+      ],
+      "id": "7a30d5b6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Barrier option payoff\n",
+        "\n",
+        "Up-and-out call:\n",
+        "\n",
+        "$$\n",
+        "\\text{payoff}=\\max(S_T-K,0)\\mathbf{1}_{\\max_t S_t < B}.\n",
+        "$$"
+      ],
+      "id": "0f549350"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def up_and_out_call_payoff(S_paths, K, B):\n",
+        "    ST = S_paths[:, -1]\n",
+        "    knocked_out = S_paths.max(axis=1) >= B\n",
+        "    return np.maximum(ST - K, 0) * (~knocked_out)\n",
+        "\n",
+        "payoff = up_and_out_call_payoff(S_paths, K=100, B=130)\n",
+        "np.exp(-0.05) * payoff.mean()"
+      ],
+      "id": "8a3c8427",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Finite Difference Helpers\n",
+        "\n",
+        "Many PDE methods use grids."
+      ],
+      "id": "deaa5331"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "S_max = 300\n",
+        "M = 100\n",
+        "N = 100\n",
+        "T = 1.0\n",
+        "\n",
+        "dS = S_max / M\n",
+        "dt = T / N\n",
+        "S_grid = np.linspace(0, S_max, M + 1)\n",
+        "time_grid = np.linspace(0, T, N + 1)\n",
+        "\n",
+        "S_grid[:5], time_grid[:5]"
+      ],
+      "id": "a145827c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "A terminal payoff for a European call is:"
+      ],
+      "id": "6ed9c82d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "K = 100\n",
+        "payoff = np.maximum(S_grid - K, 0)\n",
+        "payoff[:10]"
+      ],
+      "id": "2721896b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Thomas algorithm for tridiagonal systems\n",
+        "\n",
+        "Finite-difference schemes often require solving tridiagonal systems."
+      ],
+      "id": "ff0440ee"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def thomas_algorithm(a, b, c, d):\n",
+        "    \"\"\"Solve a tridiagonal linear system.\n",
+        "\n",
+        "    a: lower diagonal, length n-1\n",
+        "    b: main diagonal, length n\n",
+        "    c: upper diagonal, length n-1\n",
+        "    d: right-hand side, length n\n",
+        "    \"\"\"\n",
+        "    a = np.asarray(a, dtype=float)\n",
+        "    b = np.asarray(b, dtype=float)\n",
+        "    c = np.asarray(c, dtype=float)\n",
+        "    d = np.asarray(d, dtype=float)\n",
+        "\n",
+        "    n = len(b)\n",
+        "    cp = np.zeros(n - 1)\n",
+        "    dp = np.zeros(n)\n",
+        "\n",
+        "    cp[0] = c[0] / b[0]\n",
+        "    dp[0] = d[0] / b[0]\n",
+        "\n",
+        "    for i in range(1, n - 1):\n",
+        "        denom = b[i] - a[i - 1] * cp[i - 1]\n",
+        "        cp[i] = c[i] / denom\n",
+        "        dp[i] = (d[i] - a[i - 1] * dp[i - 1]) / denom\n",
+        "\n",
+        "    dp[n - 1] = (d[n - 1] - a[n - 2] * dp[n - 2]) / (b[n - 1] - a[n - 2] * cp[n - 2])\n",
+        "\n",
+        "    x = np.zeros(n)\n",
+        "    x[-1] = dp[-1]\n",
+        "    for i in range(n - 2, -1, -1):\n",
+        "        x[i] = dp[i] - cp[i] * x[i + 1]\n",
+        "\n",
+        "    return x"
+      ],
+      "id": "a80960d7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Stochastic Calculus by Simulation\n",
+        "\n",
+        "## Quadratic variation\n",
+        "\n",
+        "For Brownian motion,\n",
+        "\n",
+        "$$\n",
+        "\\sum_i (W_{t_{i+1}}-W_{t_i})^2 \\to T.\n",
+        "$$"
+      ],
+      "id": "18f88f20"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def brownian_quadratic_variation(T=1.0, N=1000, M=5000, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    dW = rng.normal(0, np.sqrt(dt), size=(M, N))\n",
+        "    qv = np.sum(dW**2, axis=1)\n",
+        "    return qv\n",
+        "\n",
+        "qv = brownian_quadratic_variation()\n",
+        "qv.mean(), qv.std(ddof=1)"
+      ],
+      "id": "712d3477",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Ito integral approximation\n",
+        "\n",
+        "The Ito integral uses left-endpoint sums:\n",
+        "\n",
+        "$$\n",
+        "\\int_0^T H_t\\,dW_t \\approx \\sum_i H_{t_i}(W_{t_{i+1}}-W_{t_i}).\n",
+        "$$"
+      ],
+      "id": "e3357482"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def ito_integral_W_dW(T=1.0, N=1000, M=5000, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    dW = rng.normal(0, np.sqrt(dt), size=(M, N))\n",
+        "    W_left = np.column_stack([np.zeros(M), np.cumsum(dW, axis=1)[:, :-1]])\n",
+        "    integral = np.sum(W_left * dW, axis=1)\n",
+        "    W_T = np.sum(dW, axis=1)\n",
+        "    exact = 0.5 * (W_T**2 - T)\n",
+        "    return integral, exact\n",
+        "\n",
+        "integral, exact = ito_integral_W_dW()\n",
+        "np.mean(integral - exact), np.std(integral - exact, ddof=1)"
+      ],
+      "id": "ba813b55",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Change of Measure\n",
+        "\n",
+        "If\n",
+        "\n",
+        "$$\n",
+        "dS_t = \\mu S_t\\,dt + \\sigma S_t\\,dW_t^P,\n",
+        "$$\n",
+        "\n",
+        "then the market price of risk is\n",
+        "\n",
+        "$$\n",
+        "\\theta = \\frac{\\mu-r}{\\sigma}.\n",
+        "$$\n",
+        "\n",
+        "A risk-neutral Brownian motion can be written as\n",
+        "\n",
+        "$$\n",
+        "W_t^Q = W_t^P + \\theta t.\n",
+        "$$\n",
+        "\n",
+        "The terminal likelihood ratio for changing from $P$ to $Q$ is\n",
+        "\n",
+        "$$\n",
+        "Z_T = \\exp\\left(-\\theta W_T^P - \\frac12\\theta^2 T\\right).\n",
+        "$$"
+      ],
+      "id": "cd3501c8"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def girsanov_density_terminal(W_T_P, theta, T):\n",
+        "    return np.exp(-theta * W_T_P - 0.5 * theta**2 * T)\n",
+        "\n",
+        "T = 1.0\n",
+        "mu = 0.10\n",
+        "r = 0.04\n",
+        "sigma = 0.20\n",
+        "theta = (mu - r) / sigma\n",
+        "\n",
+        "rng = np.random.default_rng(11)\n",
+        "W_T_P = rng.normal(0, np.sqrt(T), size=100000)\n",
+        "Z_T = girsanov_density_terminal(W_T_P, theta, T)\n",
+        "Z_T.mean()"
+      ],
+      "id": "79902bc7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Fixed Income Helpers\n",
+        "\n",
+        "## Discount factor and zero rate\n",
+        "\n",
+        "If $P(0,T)$ is the discount factor, the continuously compounded zero rate is\n",
+        "\n",
+        "$$\n",
+        "y(0,T) = -\\frac{1}{T}\\log P(0,T).\n",
+        "$$"
+      ],
+      "id": "654ef6ec"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def zero_rate_from_discount(P, T):\n",
+        "    return -np.log(P) / T\n",
+        "\n",
+        "\n",
+        "def discount_from_zero_rate(y, T):\n",
+        "    return np.exp(-y * T)\n",
+        "\n",
+        "P = discount_from_zero_rate(0.04, 5)\n",
+        "y = zero_rate_from_discount(P, 5)\n",
+        "P, y"
+      ],
+      "id": "ceeda808",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Bond pricing from cash flows"
+      ],
+      "id": "90a8de8c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def bond_price_from_curve(times, cashflows, zero_rate_func):\n",
+        "    times = np.asarray(times, dtype=float)\n",
+        "    cashflows = np.asarray(cashflows, dtype=float)\n",
+        "    discounts = np.exp(-np.array([zero_rate_func(t) * t for t in times]))\n",
+        "    return np.sum(cashflows * discounts)\n",
+        "\n",
+        "\n",
+        "def flat_zero_rate(t):\n",
+        "    return 0.04\n",
+        "\n",
+        "times = np.array([1, 2, 3, 4, 5])\n",
+        "cashflows = np.array([3, 3, 3, 3, 103])\n",
+        "bond_price_from_curve(times, cashflows, flat_zero_rate)"
+      ],
+      "id": "04f1a896",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Duration and convexity\n",
+        "\n",
+        "Macaulay duration:\n",
+        "\n",
+        "$$\n",
+        "D_M = \\frac{\\sum_i t_i PV(C_i)}{\\sum_i PV(C_i)}.\n",
+        "$$"
+      ],
+      "id": "bc9b5440"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def macaulay_duration(times, cashflows, y):\n",
+        "    times = np.asarray(times, dtype=float)\n",
+        "    cashflows = np.asarray(cashflows, dtype=float)\n",
+        "    discounts = np.exp(-y * times)\n",
+        "    price = np.sum(cashflows * discounts)\n",
+        "    return np.sum(times * cashflows * discounts) / price\n",
+        "\n",
+        "macaulay_duration(times, cashflows, 0.04)"
+      ],
+      "id": "b6cdb422",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Short-Rate Models\n",
+        "\n",
+        "## Vasicek simulation\n",
+        "\n",
+        "The Vasicek model is\n",
+        "\n",
+        "$$\n",
+        "dr_t = \\kappa(\\theta-r_t)dt + \\sigma dW_t.\n",
+        "$$"
+      ],
+      "id": "b952d908"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def simulate_vasicek(r0, kappa, theta, sigma, T, N, M, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    rates = np.zeros((M, N + 1))\n",
+        "    rates[:, 0] = r0\n",
+        "\n",
+        "    exp_kdt = np.exp(-kappa * dt)\n",
+        "    mean_coeff = theta * (1 - exp_kdt)\n",
+        "    var = sigma**2 * (1 - np.exp(-2 * kappa * dt)) / (2 * kappa)\n",
+        "\n",
+        "    for n in range(N):\n",
+        "        Z = rng.normal(size=M)\n",
+        "        rates[:, n + 1] = rates[:, n] * exp_kdt + mean_coeff + np.sqrt(var) * Z\n",
+        "\n",
+        "    time_grid = np.linspace(0, T, N + 1)\n",
+        "    return time_grid, rates\n",
+        "\n",
+        "time_grid, rates = simulate_vasicek(0.03, 1.2, 0.04, 0.015, 5.0, 250, 3, seed=1)\n",
+        "rates[:, :5]"
+      ],
+      "id": "1a25c18c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## CIR simulation with full truncation Euler\n",
+        "\n",
+        "The CIR model is\n",
+        "\n",
+        "$$\n",
+        "dr_t = \\kappa(\\theta-r_t)dt + \\sigma\\sqrt{r_t}\\,dW_t.\n",
+        "$$"
+      ],
+      "id": "8206daa8"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def simulate_cir_full_truncation(r0, kappa, theta, sigma, T, N, M, seed=1):\n",
+        "    rng = np.random.default_rng(seed)\n",
+        "    dt = T / N\n",
+        "    rates = np.zeros((M, N + 1))\n",
+        "    rates[:, 0] = r0\n",
+        "\n",
+        "    for n in range(N):\n",
+        "        r_plus = np.maximum(rates[:, n], 0)\n",
+        "        Z = rng.normal(size=M)\n",
+        "        rates[:, n + 1] = rates[:, n] + kappa * (theta - r_plus) * dt + sigma * np.sqrt(r_plus) * np.sqrt(dt) * Z\n",
+        "        rates[:, n + 1] = np.maximum(rates[:, n + 1], 0)\n",
+        "\n",
+        "    time_grid = np.linspace(0, T, N + 1)\n",
+        "    return time_grid, rates\n",
+        "\n",
+        "time_grid, cir_rates = simulate_cir_full_truncation(0.03, 1.2, 0.04, 0.15, 5.0, 250, 3, seed=2)\n",
+        "cir_rates[:, :5]"
+      ],
+      "id": "e18c0d32",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Portfolio Optimization\n",
+        "\n",
+        "For expected return vector $\\mu$, covariance matrix $\\Sigma$, and weights $w$,\n",
+        "\n",
+        "$$\n",
+        "E[R_p]=w^T\\mu,\n",
+        "\\qquad\n",
+        "\\operatorname{Var}(R_p)=w^T\\Sigma w.\n",
+        "$$"
+      ],
+      "id": "68ec927e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def portfolio_mean(w, mu):\n",
+        "    return float(w @ mu)\n",
+        "\n",
+        "\n",
+        "def portfolio_vol(w, Sigma):\n",
+        "    return float(np.sqrt(w @ Sigma @ w))\n",
+        "\n",
+        "\n",
+        "def portfolio_sharpe(w, mu, Sigma, rf=0.0):\n",
+        "    vol = portfolio_vol(w, Sigma)\n",
+        "    return (portfolio_mean(w, mu) - rf) / vol\n",
+        "\n",
+        "mu = np.array([0.08, 0.10, 0.06])\n",
+        "Sigma = np.array([\n",
+        "    [0.04, 0.018, 0.010],\n",
+        "    [0.018, 0.09, 0.015],\n",
+        "    [0.010, 0.015, 0.025]\n",
+        "])\n",
+        "w = np.array([0.4, 0.4, 0.2])\n",
+        "\n",
+        "portfolio_mean(w, mu), portfolio_vol(w, Sigma), portfolio_sharpe(w, mu, Sigma, rf=0.03)"
+      ],
+      "id": "6fcad0e9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Long-only minimum variance portfolio"
+      ],
+      "id": "2fbf8994"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def min_variance_long_only(Sigma):\n",
+        "    n = Sigma.shape[0]\n",
+        "    x0 = np.ones(n) / n\n",
+        "    bounds = [(0, 1) for _ in range(n)]\n",
+        "    constraints = ({\"type\": \"eq\", \"fun\": lambda w: np.sum(w) - 1})\n",
+        "\n",
+        "    result = minimize(lambda w: w @ Sigma @ w, x0=x0, bounds=bounds, constraints=constraints)\n",
+        "    if not result.success:\n",
+        "        raise RuntimeError(result.message)\n",
+        "    return result.x\n",
+        "\n",
+        "w_min = min_variance_long_only(Sigma)\n",
+        "w_min, portfolio_vol(w_min, Sigma)"
+      ],
+      "id": "1b2d8a27",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Factor Models\n",
+        "\n",
+        "A linear factor model has the form\n",
+        "\n",
+        "$$\n",
+        "R_i-r_f = \\alpha_i + \\beta_{i1}F_1+\\cdots+\\beta_{ik}F_k + \\epsilon_i.\n",
+        "$$\n",
+        "\n",
+        "## Ordinary least squares with NumPy"
+      ],
+      "id": "40af0307"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def ols_fit(y, X, add_intercept=True):\n",
+        "    y = np.asarray(y, dtype=float)\n",
+        "    X = np.asarray(X, dtype=float)\n",
+        "    if add_intercept:\n",
+        "        X_design = np.column_stack([np.ones(len(X)), X])\n",
+        "    else:\n",
+        "        X_design = X\n",
+        "    beta_hat, residuals, rank, s = np.linalg.lstsq(X_design, y, rcond=None)\n",
+        "    fitted = X_design @ beta_hat\n",
+        "    resid = y - fitted\n",
+        "    return beta_hat, fitted, resid\n",
+        "\n",
+        "rng = np.random.default_rng(4)\n",
+        "T_obs = 250\n",
+        "market = rng.normal(0.0005, 0.01, size=T_obs)\n",
+        "asset = 0.0001 + 1.3 * market + rng.normal(0, 0.008, size=T_obs)\n",
+        "\n",
+        "coef, fitted, resid = ols_fit(asset, market)\n",
+        "coef"
+      ],
+      "id": "4dde5e17",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "The first coefficient is alpha. The second coefficient is beta.\n",
+        "\n",
+        "# Risk Measures\n",
+        "\n",
+        "## Historical VaR and Expected Shortfall\n",
+        "\n",
+        "Let $L$ denote portfolio loss. The level $\\alpha$ Value at Risk is approximately the $\\alpha$ quantile of losses.\n",
+        "\n",
+        "Expected Shortfall is the average loss beyond VaR."
+      ],
+      "id": "629f68c7"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def historical_var(losses, alpha=0.99):\n",
+        "    return np.quantile(losses, alpha)\n",
+        "\n",
+        "\n",
+        "def historical_es(losses, alpha=0.99):\n",
+        "    var = historical_var(losses, alpha)\n",
+        "    return losses[losses >= var].mean()\n",
+        "\n",
+        "rng = np.random.default_rng(5)\n",
+        "portfolio_returns = rng.normal(0.0003, 0.015, size=2000)\n",
+        "losses = -portfolio_returns\n",
+        "historical_var(losses, 0.99), historical_es(losses, 0.99)"
+      ],
+      "id": "f0f441cf",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Normal VaR and Expected Shortfall\n",
+        "\n",
+        "If losses are approximately normal with mean $m$ and standard deviation $s$, then\n",
+        "\n",
+        "$$\n",
+        "VaR_\\alpha = m + s\\Phi^{-1}(\\alpha),\n",
+        "$$\n",
+        "\n",
+        "and\n",
+        "\n",
+        "$$\n",
+        "ES_\\alpha = m + s\\frac{\\phi(\\Phi^{-1}(\\alpha))}{1-\\alpha}.\n",
+        "$$"
+      ],
+      "id": "9c0c4041"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def normal_var_es(losses, alpha=0.99):\n",
+        "    m = np.mean(losses)\n",
+        "    s = np.std(losses, ddof=1)\n",
+        "    z = norm.ppf(alpha)\n",
+        "    var = m + s * z\n",
+        "    es = m + s * norm.pdf(z) / (1 - alpha)\n",
+        "    return var, es\n",
+        "\n",
+        "normal_var_es(losses, 0.99)"
+      ],
+      "id": "a2027f83",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Calibration Patterns\n",
+        "\n",
+        "Many calibration problems have the form:\n",
+        "\n",
+        "$$\n",
+        "\\min_\\theta \\sum_i \\left(m_i(\\theta)-q_i\\right)^2,\n",
+        "$$\n",
+        "\n",
+        "where $q_i$ are market quotes and $m_i(\\theta)$ are model prices or model-implied quantities."
+      ],
+      "id": "2072233d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def calibrate_constant_volatility(option_quotes, S0, r):\n",
+        "    \"\"\"Calibrate one Black--Scholes volatility to multiple call prices.\n",
+        "\n",
+        "    option_quotes should be a DataFrame with columns K, T, price.\n",
+        "    \"\"\"\n",
+        "    def objective(x):\n",
+        "        sigma = x[0]\n",
+        "        if sigma <= 0:\n",
+        "            return 1e10\n",
+        "        errors = []\n",
+        "        for _, row in option_quotes.iterrows():\n",
+        "            model_price = bs_call_price(S0, row[\"K\"], r, sigma, row[\"T\"])\n",
+        "            errors.append(model_price - row[\"price\"])\n",
+        "        return np.mean(np.array(errors)**2)\n",
+        "\n",
+        "    result = minimize(objective, x0=np.array([0.20]), bounds=[(1e-4, 3.0)])\n",
+        "    return result.x[0], result.fun\n",
+        "\n",
+        "quotes = pd.DataFrame({\n",
+        "    \"K\": [90, 100, 110],\n",
+        "    \"T\": [1.0, 1.0, 1.0],\n",
+        "    \"price\": [bs_call_price(100, 90, 0.03, 0.24, 1.0),\n",
+        "              bs_call_price(100, 100, 0.03, 0.20, 1.0),\n",
+        "              bs_call_price(100, 110, 0.03, 0.22, 1.0)]\n",
+        "})\n",
+        "\n",
+        "calibrate_constant_volatility(quotes, S0=100, r=0.03)"
+      ],
+      "id": "64dfed12",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Numerical Stability and Good Habits\n",
+        "\n",
+        "## Use functions\n",
+        "\n",
+        "Instead of writing the same code repeatedly, define functions. This makes the notebook easier to read and debug.\n",
+        "\n",
+        "## Use seeds for reproducibility"
+      ],
+      "id": "a12b822d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "rng = np.random.default_rng(123)"
+      ],
+      "id": "7d0fd409",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Check units\n",
+        "\n",
+        "Daily, monthly, and annual quantities must be handled carefully.\n",
+        "For example, if the annual volatility is $\\sigma_{ann}$, then daily volatility with 252 trading days is approximately\n",
+        "\n",
+        "$$\n",
+        "\\sigma_{daily}=\\frac{\\sigma_{ann}}{\\sqrt{252}}.\n",
+        "$$"
+      ],
+      "id": "f3a5bdca"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "sigma_annual = 0.20\n",
+        "sigma_daily = sigma_annual / np.sqrt(252)\n",
+        "sigma_daily"
+      ],
+      "id": "173e2796",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Check no-arbitrage bounds\n",
+        "\n",
+        "For a European call with no dividends,\n",
+        "\n",
+        "$$\n",
+        "\\max(S_0-Ke^{-rT},0) \\le C \\le S_0.\n",
+        "$$"
+      ],
+      "id": "2975acdf"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def call_no_arbitrage_bounds(S0, K, r, T):\n",
+        "    lower = max(S0 - K * np.exp(-r * T), 0)\n",
+        "    upper = S0\n",
+        "    return lower, upper\n",
+        "\n",
+        "call_no_arbitrage_bounds(100, 105, 0.03, 1.0)"
+      ],
+      "id": "26e90fee",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "For a European put,\n",
+        "\n",
+        "$$\n",
+        "\\max(Ke^{-rT}-S_0,0) \\le P \\le Ke^{-rT}.\n",
+        "$$"
+      ],
+      "id": "633d6832"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "def put_no_arbitrage_bounds(S0, K, r, T):\n",
+        "    lower = max(K * np.exp(-r * T) - S0, 0)\n",
+        "    upper = K * np.exp(-r * T)\n",
+        "    return lower, upper\n",
+        "\n",
+        "put_no_arbitrage_bounds(100, 105, 0.03, 1.0)"
+      ],
+      "id": "5d2ea4e3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Use numerical tolerances\n",
+        "\n",
+        "Floating-point arithmetic is approximate. Instead of testing exact equality, use `np.isclose`."
+      ],
+      "id": "6ba115a6"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.isclose(0.1 + 0.2, 0.3)"
+      ],
+      "id": "b8031e88",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Common Debugging Tips\n",
+        "\n",
+        "## Shape errors\n",
+        "\n",
+        "Many mistakes come from mismatched array shapes."
+      ],
+      "id": "8660738d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "A = np.ones((3, 2))\n",
+        "b = np.ones(2)\n",
+        "A @ b"
+      ],
+      "id": "1e4bfd3a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Check shapes with:"
+      ],
+      "id": "6dea913d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "A.shape, b.shape"
+      ],
+      "id": "85c2291e",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## NaN values\n",
+        "\n",
+        "Use these commands to check for missing or invalid values:"
+      ],
+      "id": "eb10a3fa"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "x = np.array([1.0, np.nan, 2.0])\n",
+        "np.isnan(x)"
+      ],
+      "id": "0bfa0600",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "np.nanmean(x)"
+      ],
+      "id": "3b3e9694",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Slow Monte Carlo cells\n",
+        "\n",
+        "If a Monte Carlo cell is slow, reduce the number of paths first:"
+      ],
+      "id": "d76f60cd"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "M = 5000   # faster for debugging\n",
+        "# M = 100000  # use later for more accuracy"
+      ],
+      "id": "edd0b7c9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Plotting too many paths\n",
+        "\n",
+        "Simulate many paths, but plot only a few."
+      ],
+      "id": "e295da2e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "time_grid, S_paths = simulate_gbm_paths(M=20000, seed=9)\n",
+        "\n",
+        "plt.figure(figsize=(7, 4))\n",
+        "for i in range(10):\n",
+        "    plt.plot(time_grid, S_paths[i], alpha=0.8)\n",
+        "plt.xlabel(\"Time\")\n",
+        "plt.ylabel(\"Stock price\")\n",
+        "plt.title(\"Plot Only a Few Simulated Paths\")\n",
+        "plt.grid(True, alpha=0.3)\n",
+        "plt.show()"
+      ],
+      "id": "29d47ad6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Lab-by-Lab Python Skills\n",
+        "\n",
+        "| Lab | Main Python skills |\n",
+        "|---:|---|\n",
+        "| 1 | arrays, returns, compounding, one-period payoff calculations |\n",
+        "| 2 | backward induction, binomial trees, vectorized terminal payoffs |\n",
+        "| 3 | Brownian motion, GBM simulation, Monte Carlo confidence intervals |\n",
+        "| 4 | Black--Scholes functions, Greeks, finite-difference checks, hedging simulation |\n",
+        "| 5 | root finding, implied volatility, smile fitting |\n",
+        "| 6 | variance reduction, repeated Monte Carlo comparisons |\n",
+        "| 7 | path-dependent payoffs, Asian/barrier/lookback simulation |\n",
+        "| 8 | PDE grids, tridiagonal systems, finite-difference schemes |\n",
+        "| 9 | Ito sums, quadratic variation, stochastic calculus simulations |\n",
+        "| 10 | likelihood ratios, change of measure, martingale checks |\n",
+        "| 11 | bond cash flows, duration, convexity, curve bootstrapping |\n",
+        "| 12 | short-rate simulations, affine bond pricing, calibration |\n",
+        "| 13 | forward-rate curves, HJM drift, PCA of yield changes |\n",
+        "| 14 | covariance matrices, constrained optimization, efficient frontiers |\n",
+        "| 15 | regression, CAPM, factor exposures, risk decomposition |\n",
+        "| 16 | VaR, Expected Shortfall, rolling forecasts, backtesting |\n",
+        "| 17 | stochastic volatility, correlated Brownian motion, Heston smile calibration |\n",
+        "| 18 | integrated workflow: calibration, hedging, portfolio risk |\n",
+        "\n",
+        "# Recommended Coding Style for Students\n",
+        "\n",
+        "Use clear variable names:"
+      ],
+      "id": "5623005b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "S0 = 100       # initial stock price\n",
+        "K = 100        # strike price\n",
+        "r = 0.05       # continuously compounded risk-free rate\n",
+        "sigma = 0.20   # annual volatility\n",
+        "T = 1.0        # maturity in years"
+      ],
+      "id": "29ee9b99",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Avoid unexplained magic numbers. Add comments when a parameter has financial meaning.\n",
+        "\n",
+        "Write small functions and test them with simple inputs before using them in large simulations.\n",
+        "\n",
+        "# Minimal Template for a New Lab Experiment"
+      ],
+      "id": "281e5380"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "# 1. Import packages\n",
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "import matplotlib.pyplot as plt\n",
+        "from scipy.stats import norm\n",
+        "\n",
+        "# 2. Set parameters\n",
+        "S0 = 100\n",
+        "K = 100\n",
+        "r = 0.05\n",
+        "sigma = 0.20\n",
+        "T = 1.0\n",
+        "M = 50000\n",
+        "seed = 2026\n",
+        "\n",
+        "# 3. Simulate or compute\n",
+        "price, se = mc_european_call(S0, K, r, sigma, T, M=M, seed=seed)\n",
+        "\n",
+        "# 4. Summarize results\n",
+        "summary = pd.DataFrame({\n",
+        "    \"quantity\": [\"Monte Carlo price\", \"standard error\"],\n",
+        "    \"value\": [price, se]\n",
+        "})\n",
+        "summary"
+      ],
+      "id": "b6a8b389",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Final Advice\n",
+        "\n",
+        "The purpose of Python in this book is not only to produce numbers. The deeper purpose is to make mathematical finance visible:\n",
+        "\n",
+        "- simulate the objects defined in theory;\n",
+        "- test identities numerically;\n",
+        "- compare models;\n",
+        "- understand approximation error;\n",
+        "- see the effect of parameters;\n",
+        "- connect pricing, hedging, calibration, and risk.\n",
+        "\n",
+        "Students should treat each notebook as a mathematical laboratory. Run the code, change the assumptions, and ask what remains stable and what changes."
+      ],
+      "id": "f840dc4e"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "/Users/he.wang/miniconda3/share/jupyter/kernels/python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

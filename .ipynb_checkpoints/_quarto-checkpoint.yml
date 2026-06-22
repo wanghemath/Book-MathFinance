@@ -1,0 +1,218 @@
+project:
+  type: book
+  resources:
+    - assets/plotly.min.js
+
+book:
+  title: "Mathematical Finance"
+  subtitle: "Probability, Stochastic Calculus, Derivatives, and Risk"
+  author: "He Wang"
+  date: today
+  reader-mode: true
+  page-footer:
+    left: "Mathematical Finance"
+    right: "Built with Quarto"
+  chapters:
+    - index.qmd
+    - introduction.qmd
+    - roadmap.qmd
+    - part: "Financial Markets in Discrete Time"
+      chapters:
+        - chapters/chapter-01-what-is-mathematical-finance.qmd
+        - chapters/chapter-02-discounting-and-compounding.qmd
+        - chapters/chapter-03-one-period-asset-pricing.qmd
+        - chapters/chapter-04-binomial-models.qmd
+        - chapters/chapter-05-discrete-martingales.qmd
+        - chapters/chapter-06-fundamental-theorem-discrete.qmd
+    - part: "Probability Tools for Finance"
+      chapters:
+        - chapters/chapter-07-random-variables-and-returns.qmd
+        - chapters/chapter-08-conditional-expectation.qmd
+        - chapters/chapter-09-markov-chains-and-regimes.qmd
+        - chapters/chapter-10-brownian-motion.qmd
+        - chapters/chapter-11-stochastic-integration.qmd
+        - chapters/chapter-12-ito-formula.qmd
+    - part: "Continuous-Time Asset Pricing"
+      chapters:
+        - chapters/chapter-13-stochastic-differential-equations.qmd
+        - chapters/chapter-14-geometric-brownian-motion.qmd
+        - chapters/chapter-15-black-scholes-model.qmd
+        - chapters/chapter-16-black-scholes-formula.qmd
+        - chapters/chapter-17-change-of-measure.qmd
+        - chapters/chapter-18-continuous-time-martingale-pricing.qmd
+    - part: "Fixed Income and Interest Rate Models"
+      chapters:
+        - chapters/chapter-19-bonds-yield-duration.qmd
+        - chapters/chapter-20-short-rate-models.qmd
+        - chapters/chapter-21-hjm-framework.qmd
+    - part: "Derivatives Beyond Black--Scholes"
+      chapters:
+        - chapters/chapter-22-american-options.qmd
+        - chapters/chapter-23-exotic-options.qmd
+        - chapters/chapter-24-stochastic-volatility.qmd
+        - chapters/chapter-25-jump-models.qmd
+    - part: "Portfolio Theory and Risk"
+      chapters:
+        - chapters/chapter-26-portfolio-theory.qmd
+        - chapters/chapter-27-capm.qmd
+        - chapters/chapter-28-risk-measures.qmd
+        - chapters/chapter-29-credit-risk.qmd
+        - chapters/chapter-30-model-risk-ai-finance.qmd
+    - labs-summary.qmd
+    - interactive-htmls.qmd
+    - final-projects.qmd
+    - python-reference.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/styles.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-tools: true
+    include-in-header:
+      text: |
+        <script>
+        // Local Plotly loader. This book is designed to work offline.
+        // The candidates cover root pages, chapter pages, and deeper rendered paths.
+        (function() {
+          window.mfEnsurePlotly = function() {
+            if (window.Plotly || window.__mfPlotlyLoading) return;
+            window.__mfPlotlyLoading = true;
+            var candidates = [
+              "assets/plotly.min.js",
+              "../assets/plotly.min.js",
+              "../../assets/plotly.min.js",
+              "../../../assets/plotly.min.js"
+            ];
+            var i = 0;
+            function tryNext() {
+              if (window.Plotly) {
+                window.__mfPlotlyLoaded = true;
+                return;
+              }
+              if (i >= candidates.length) {
+                window.__mfPlotlyFailed = true;
+                return;
+              }
+              var script = document.createElement("script");
+              script.src = candidates[i++];
+              script.async = true;
+              script.onload = function() {
+                window.__mfPlotlyLoaded = true;
+              };
+              script.onerror = tryNext;
+              document.head.appendChild(script);
+            }
+            tryNext();
+          };
+          window.mfEnsurePlotly();
+        })();
+
+        // Robust startup helper for inline Plotly examples.
+        // It waits for both the page DOM and Plotly before running a demo.
+        window.mfPlotlyReady = function(callback) {
+          function runWhenPlotlyIsReady() {
+            if (window.mfEnsurePlotly) window.mfEnsurePlotly();
+            var tries = 0;
+            function check() {
+              if (typeof Plotly !== "undefined") {
+                callback();
+              } else if (tries < 80) {
+                tries += 1;
+                setTimeout(check, 100);
+              } else {
+                var demos = document.querySelectorAll(".plotly-demo");
+                demos.forEach(function(el) {
+                  if (!el.innerHTML.trim()) {
+                    el.innerHTML = '<div class="mf-output">Local Plotly did not load. Confirm assets/plotly.min.js was copied to the rendered site.</div>';
+                  }
+                });
+              }
+            }
+            check();
+          }
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", runWhenPlotlyIsReady, {once: true});
+          } else {
+            runWhenPlotlyIsReady();
+          }
+        };
+        </script>
+    include-after-body:
+      text: |
+        <script>
+        // Optional shared demos. Kept inline so chapter pages do not depend on a fragile relative path.
+        (function() {
+          function compoundDemo(containerId) {
+            var el = document.getElementById(containerId);
+            if (!el || typeof Plotly === "undefined") return;
+            var years = Array.from({length: 31}, function(_, i) { return i; });
+            var rates = [0.02, 0.05, 0.08];
+            var traces = rates.map(function(r) {
+              return {
+                x: years,
+                y: years.map(function(t) { return Math.pow(1 + r, t); }),
+                mode: "lines",
+                name: "r = " + (100*r).toFixed(0) + "%"
+              };
+            });
+            Plotly.newPlot(el, traces, {
+              title: "Growth of $1 Under Annual Compounding",
+              xaxis: {title: "Years"},
+              yaxis: {title: "Future value"},
+              margin: {l: 55, r: 20, t: 50, b: 50}
+            }, {responsive: true});
+          }
+          function brownianDemo(containerId) {
+            var el = document.getElementById(containerId);
+            if (!el || typeof Plotly === "undefined") return;
+            var n = 250, dt = 1 / n;
+            var x = Array.from({length: n + 1}, function(_, i) { return i * dt; });
+            var traces = [];
+            for (var k = 0; k < 5; k++) {
+              var w = 0, y = [0];
+              for (var i = 1; i <= n; i++) {
+                var z = Math.sqrt(-2 * Math.log(Math.random())) * Math.cos(2 * Math.PI * Math.random());
+                w += Math.sqrt(dt) * z;
+                y.push(w);
+              }
+              traces.push({x: x, y: y, mode: "lines", name: "path " + (k + 1)});
+            }
+            Plotly.newPlot(el, traces, {
+              title: "Sample Brownian Motion Paths",
+              xaxis: {title: "time"},
+              yaxis: {title: "W(t)"},
+              margin: {l: 55, r: 20, t: 50, b: 50}
+            }, {responsive: true});
+          }
+          if (window.mfPlotlyReady) {
+            window.mfPlotlyReady(function() {
+              compoundDemo("mf-compound-demo");
+              brownianDemo("mf-brownian-demo");
+            });
+          }
+        })();
+        </script>
+  pdf:
+    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - margin=1in
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: auto
+
+editor: visual
